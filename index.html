@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kompass Erfolg</title>
+<meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+:root{
+  --bg:#0b0f14;--card:#121821;--card2:#18202b;--line:#243041;--text:#e8eef6;--muted:#8a99ad;
+  --blue:#4ea1ff;--green:#3ddc97;--gold:#f5c542;--red:#ff5a5f;--orange:#ff9f43;--purple:#b388ff;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset;
+}
+html[data-theme="light"]{
+  --bg:#f3f5f8;--card:#ffffff;--card2:#eef1f5;--line:#d6dde6;--text:#14202e;--muted:#5b6b7f;
+  --blue:#1f6fd1;--green:#139a63;--gold:#b98900;--red:#d63a40;--orange:#d97316;--purple:#7b4fd6;
+  --shadow:0 1px 3px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:.04em;font-size:15px;flex:1}
+.logo b{color:var(--red)}
+.theme{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.theme button{background:none;border:0;padding:6px 9px;font-size:13px;color:var(--muted)}
+.theme button.on{background:var(--card2);color:var(--text)}
+.back{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+.wrap{display:flex;max-width:1180px;margin:0 auto}
+aside{display:none}
+main{flex:1;min-width:0;padding:16px 14px 60px}
+h1{font-size:24px;margin:6px 0 4px;letter-spacing:-.01em}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 14px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px 14px;box-shadow:var(--shadow);min-height:150px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.tile.big{grid-column:span 2}
+.tile .ico{font-size:30px;line-height:1}
+.tile .t{font-weight:700;font-size:17px}
+.tile .d{color:var(--muted);font-size:13px;flex:1}
+.tile::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--acc);opacity:.13}
+.bar{height:6px;background:var(--card2);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.cnt{font-size:12px;color:var(--muted)}
+.list{display:grid;gap:10px}
+.lcard{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.lcard .n{font-size:11px;letter-spacing:.1em;color:var(--acc)}
+.lcard .lt{font-weight:600}
+.lcard .ok{margin-left:auto;color:var(--green);font-weight:700}
+.lcard[disabled]{opacity:.45;cursor:default}
+.soon{margin-left:auto;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:2px 7px}
+.player{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+canvas{display:block;width:100%;height:auto;background:var(--card2)}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.ctrl button{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;min-width:38px}
+.ctrl button.on{border-color:var(--acc);color:var(--acc)}
+.ctrl input[type=range]{flex:1 1 100%;accent-color:var(--acc);order:-1}
+.steps{display:flex;gap:6px}
+.spd{margin-left:auto;display:flex;gap:4px}
+.stepbox{padding:14px;border-top:1px solid var(--line)}
+.stepbox .k{font-size:12px;letter-spacing:.12em;color:var(--acc)}
+.stepbox p{margin:6px 0 0}
+.photo{margin:0;border-bottom:1px solid var(--line)}
+.photo img{display:block;width:100%;max-height:320px;object-fit:cover}
+.photo figcaption{font-size:11px;color:var(--muted);padding:6px 12px}
+.boxes{display:grid;gap:10px;margin-top:14px}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px}
+.box b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+.merk{margin-top:14px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));font-weight:600}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav button{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.nav button[disabled]{opacity:.4;cursor:default}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.opts button.r{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--card2))}
+.opts button.f{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,var(--card2))}
+.fb{margin-top:12px;padding:12px;border-radius:12px;background:var(--card2)}
+.primary{background:var(--acc);color:#0b0f14;border:0;border-radius:12px;padding:12px 16px;font-weight:700}
+.link{background:none;border:0;color:var(--acc);padding:0;text-decoration:underline}
+.search{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+@media (min-width:900px){
+  aside{display:block;width:270px;flex:none;padding:16px 12px;border-right:1px solid var(--line);position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto}
+  aside .ar{font-size:11px;letter-spacing:.12em;color:var(--muted);margin:14px 4px 4px}
+  aside button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;font-size:14px}
+  aside button:hover{background:var(--card)}
+  aside button[disabled]{opacity:.4}
+  main{padding:20px 28px 60px}
+  .bento{grid-template-columns:repeat(3,1fr)}
+  .tile.big{grid-column:span 1}
+  .boxes{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <button class="back" id="back" hidden>← Zurück</button>
+  <div class="logo mono">KOMPASS <b>ERFOLG</b></div>
+  <div class="theme mono" id="theme">
+    <button data-t="dark" title="Dunkel">☾</button><button data-t="light" title="Hell">☀</button><button data-t="auto" title="Auto">◐</button>
+  </div>
+</header>
+<div class="wrap">
+  <aside id="side"></aside>
+  <main id="main"></main>
+</div>
+<script>
+/* =========================================================
+   DATEN – einzige Quelle für App, Shorts und Stimme
+   ========================================================= */
+const AREAS = [
+  {id:'A', title:'Michael Schumacher', ico:'🏎️', acc:'--red',    desc:'Vom Kart in Kerpen zum Rekord-Weltmeister.'},
+  {id:'B', title:'Sport-Legenden',     ico:'🏅', acc:'--orange', desc:'Ali, Serena, Bolt, Nowitzki, Messi.'},
+  {id:'C', title:'Erfinder & Forscher',ico:'🔬', acc:'--blue',   desc:'Curie, Einstein, Bertha Benz und mehr.'},
+  {id:'D', title:'Unternehmer',        ico:'💼', acc:'--gold',   desc:'Ford, Chanel, Jobs, Winfrey.'},
+  {id:'E', title:'Mut & Wandel',       ico:'🕊️', acc:'--green',  desc:'Mandela, Malala, Gandhi, King.'},
+  {id:'F', title:'Erfolgsmuster',      ico:'🧭', acc:'--purple', desc:'Was erfolgreiche Menschen gemeinsam haben.'}
+];
+
+// Geplante Lektionen (Titel). Fertige Lektionen stehen zusätzlich in LESSONS.
+const PLAN = {
+  A:['Kart fahren in Kerpen','Debüt in Spa 1991','Weltmeister mit Benetton','Neuaufbau bei Ferrari','Die Rekordjahre 2000–2004','Was wir von ihm lernen'],
+  B:['Muhammad Ali','Serena Williams','Usain Bolt','Dirk Nowitzki','Lionel Messi'],
+  C:['Marie Curie','Albert Einstein','Bertha Benz','Thomas Edison','Katalin Karikó'],
+  D:['Henry Ford','Coco Chanel','Steve Jobs','Oprah Winfrey'],
+  E:['Nelson Mandela','Malala Yousafzai','Mahatma Gandhi','Martin Luther King'],
+  F:['Bewusst üben','Aus Rückschlägen lernen','Ziele in Etappen','Das Team dahinter','Gewohnheiten','Lernen wie Zinseszins']
+};
+
+/* Zeichnungsart „zeitstrahl“: events = Punkte auf dem Strahl, je Schritt kommt einer dazu.
+   bild (optional): {src, credit} – freies Foto, z. B. von Wikimedia Commons, mit Bildzeile. */
+const LESSONS = {
+  A1:{
+    area:'A', nr:1, title:'Kart fahren in Kerpen', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1969', label:'Kerpen',     icon:'haus'},
+      {year:'1973', label:'4 Jahre',    icon:'kart'},
+      {year:'1981', label:'Lizenz',     icon:'reifen'},
+      {year:'1987', label:'Meister',    icon:'pokal'},
+      {year:'1990', label:'Formel 3',   icon:'auto'}
+    ],
+    steps:[
+      {k:'Kindheit an der Kartbahn', text:'Michael Schumacher kommt am 3. Januar 1969 in Hürth zur Welt und wächst im Nachbarort Kerpen auf. Sein Vater Rolf ist Maurer und kümmert sich nebenbei um die örtliche Kartbahn, die Mutter Elisabeth arbeitet dort in der Kantine.'},
+      {k:'Das erste Kart', text:'Mit vier Jahren baut ihm der Vater einen kleinen Motor in sein Tretkart. Michael dreht auf der Bahn Runde um Runde – Tag für Tag, jahrelang.'},
+      {k:'Wenig Geld, viel Wille', text:'Mit 12 Jahren holt er sich seine erste Kart-Lizenz in Luxemburg, denn in Deutschland gab es sie erst mit 14. Geld für Material fehlt: Oft fährt er gebrauchte Reifen, die andere weggeworfen haben. Geschäftsleute aus der Gegend unterstützen ihn.'},
+      {k:'Die ersten Titel', text:'1984 wird er Deutscher Junioren-Meister im Kart. 1987 gewinnt er die Deutsche Meisterschaft und die Europameisterschaft.'},
+      {k:'Aufstieg ins Rennauto', text:'Er steigt in Rennautos um und wird 1990 Deutscher Formel-3-Meister. Mercedes nimmt ihn in sein Nachwuchsprogramm auf – der nächste Schritt heißt Formel 1.'}
+    ],
+    boxes:{
+      was:'Die Kinder- und Jugendjahre von Michael Schumacher: vom Tretkart mit Motor bis zum Titel in der Formel 3.',
+      wie:'Fast täglich fahren, mit wenig Material auskommen, Unterstützer aus dem Ort gewinnen und Schritt für Schritt in die nächste Klasse aufsteigen.',
+      bed:'Talent allein reicht nicht. Tausende Runden auf derselben Bahn schulen das Gefühl für die Grenze. Mit abgefahrenen Reifen rutscht ein Kart früher – so lernt man, es trotzdem zu beherrschen.',
+      tipp:'Fang mit dem an, was du hast. Schumacher hatte keine teure Ausrüstung, aber eine Bahn vor der Tür und viel Zeit zum Üben.'
+    },
+    merksatz:'Wer früh und oft übt, lernt seine Grenzen kennen – auch mit wenig Geld.'
+  },
+  A2:{
+    area:'A', nr:2, title:'Debüt in Spa 1991', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1991', label:'Chance',  icon:'flagge'},
+      {year:'P 7',  label:'Training',    icon:'stoppuhr'},
+      {year:'Runde 1', label:'Ausfall',  icon:'werkzeug'},
+      {year:'09/1991', label:'Benetton', icon:'helm'},
+      {year:'1992', label:'1. Sieg', icon:'pokal'}
+    ],
+    steps:[
+      {k:'Plötzlich frei', text:'August 1991: Das kleine Formel-1-Team Jordan braucht kurzfristig einen Ersatzfahrer für den Großen Preis von Belgien in Spa, weil sein Stammfahrer Bertrand Gachot in Haft sitzt. Mercedes bezahlt für den Einsatz, Schumacher ist 22 Jahre alt.'},
+      {k:'Sofort schnell', text:'Die schwierige Strecke in Spa kennt er kaum. Er lernt sie vorher mit dem Fahrrad kennen. Im Qualifying fährt er auf Startplatz 7 – vor seinem erfahrenen Teamkollegen. Die ganze Formel 1 schaut plötzlich auf den Neuling.'},
+      {k:'Kurzes Rennen', text:'Im Rennen ist schon nach wenigen hundert Metern Schluss: Die Kupplung gibt auf. Doch das Ergebnis zählt weniger als der Eindruck, den er hinterlassen hat.'},
+      {k:'Der schnelle Wechsel', text:'Nur zwei Wochen später fährt er für das größere Team Benetton. Beim ersten Rennen in Monza wird er gleich Fünfter und holt WM-Punkte.'},
+      {k:'Ein Jahr danach', text:'Am 30. August 1992 gewinnt er sein erstes Formel-1-Rennen – ausgerechnet in Spa, genau ein Jahr nach seinem Debüt.'}
+    ],
+    boxes:{
+      was:'Schumachers erstes Formel-1-Rennen 1991 in Spa (Belgien) und der Weg zu seinem ersten Sieg ein Jahr später.',
+      wie:'Er nutzte eine Chance, die nur durch Zufall entstand – und war bereit, weil er sich jahrelang vorbereitet hatte.',
+      bed:'Glück öffnet manchmal eine Tür. Durchgehen kann aber nur, wer vorbereitet ist. Ein einziges starkes Training reichte, um ein großes Team zu überzeugen.',
+      tipp:'Sei bereit, bevor die Chance kommt. Wenn sie da ist, bleibt oft keine Zeit mehr zum Üben.'
+    },
+    merksatz:'Glück ist, wenn Vorbereitung auf eine Gelegenheit trifft.'
+  },
+  A3:{
+    area:'A', nr:3, title:'Weltmeister mit Benetton', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1992', label:'1. Sieg', icon:'flagge'},
+      {year:'1994', label:'Krise', icon:'kreuz'},
+      {year:'Adelaide', label:'Titel 1',  icon:'pokal'},
+      {year:'1995', label:'Titel 2',      icon:'stern'},
+      {year:'1996', label:'Zu Ferrari',   icon:'helm'}
+    ],
+    steps:[
+      {k:'Lehrjahre', text:'1992 und 1993 gewinnt Schumacher je ein Rennen. Er lernt, wie man eine ganze Saison durchhält, und das Team Benetton baut das Auto immer mehr um ihn herum.'},
+      {k:'Ein schweres Jahr', text:'1994 stirbt Ayrton Senna beim Rennen in Imola – ein Schock für die ganze Formel 1. Schumacher selbst wird für zwei Rennen gesperrt und einmal disqualifiziert. Trotzdem gewinnt er acht Rennen.'},
+      {k:'Ein Punkt Vorsprung', text:'Im letzten Rennen in Adelaide kollidiert er mit seinem Rivalen Damon Hill, beide scheiden aus. Die Szene ist bis heute umstritten. Schumacher ist Weltmeister – mit 92 zu 91 Punkten.'},
+      {k:'Klar überlegen', text:'1995 lässt er keine Zweifel: neun Siege und der zweite Titel in Folge. Mit 26 Jahren ist er damals der jüngste Doppelweltmeister der Geschichte.'},
+      {k:'Mutige Entscheidung', text:'Statt bequem bei Benetton zu bleiben, wechselt er 1996 zu Ferrari. Das Team hat seit 1979 keinen Fahrer-Titel mehr gewonnen.'}
+    ],
+    boxes:{
+      was:'Schumachers erste beiden Weltmeistertitel 1994 und 1995 mit dem Team Benetton.',
+      wie:'Konstant schnell fahren, wenige Fehler machen und mit dem Team das Auto Rennen für Rennen verbessern.',
+      bed:'Erfolg ist nicht immer sauber: 1994 war überschattet von Sennas Tod, Sperren und einer umstrittenen Kollision. Der Titel 1995 zeigte dann ohne Zweifel, wie stark er war.',
+      tipp:'Wenn du oben angekommen bist, frag dich, was die nächste echte Herausforderung ist. Schumacher suchte sie bei Ferrari.'
+    },
+    merksatz:'Der zweite Erfolg beweist, dass der erste kein Zufall war.'
+  },
+  A4:{
+    area:'A', nr:4, title:'Neuaufbau bei Ferrari', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1996', label:'3 Siege',     icon:'helm'},
+      {year:'1997', label:'Team',        icon:'team'},
+      {year:'Jerez', label:'Fehler',     icon:'blitz'},
+      {year:'1999', label:'Beinbruch',   icon:'kreuz'},
+      {year:'2000', label:'Titel!',      icon:'pokal'}
+    ],
+    steps:[
+      {k:'Ein langsames Auto', text:'1996 ist der Ferrari nicht schnell genug für den Titel. Trotzdem gewinnt Schumacher drei Rennen, eines davon bei strömendem Regen in Spanien. Er zeigt: Der Fahrer allein kann viel ausmachen.'},
+      {k:'Das Team zusammenbauen', text:'Er holt seine Vertrauten von Benetton nach: Ross Brawn wird Technikchef, Rory Byrne konstruiert das Auto. Teamchef Jean Todt hält allen den Rücken frei. Zusammen bauen sie Ferrari neu auf.'},
+      {k:'Ein großer Fehler', text:'1997 geht es im letzten Rennen in Jerez um den Titel. Schumacher fährt Jacques Villeneuve absichtlich ins Auto. Die Strafe ist hart: Er wird aus der Wertung der ganzen Saison gestrichen.'},
+      {k:'Rückschläge', text:'1998 verliert er den Titel erst im letzten Rennen an Mika Häkkinen. 1999 bricht er sich in Silverstone das Bein und fällt sechs Rennen aus.'},
+      {k:'Das Ziel erreicht', text:'Im Jahr 2000 wird Schumacher Weltmeister – der erste Fahrer-Titel für Ferrari seit 21 Jahren. Fünf Jahre Aufbau haben sich gelohnt.'}
+    ],
+    boxes:{
+      was:'Die Jahre 1996 bis 2000, in denen Schumacher mit einem neuen Team Ferrari wieder an die Spitze brachte.',
+      wie:'Die besten Leute um sich versammeln, ihnen vertrauen und gemeinsam Jahr für Jahr ein wenig besser werden.',
+      bed:'Großer Erfolg braucht oft mehrere Jahre und übersteht Rückschläge. Der Fehler von Jerez zeigt aber auch: Ehrgeiz ohne Grenzen schadet einem selbst.',
+      tipp:'Wenn du etwas Großes aufbauen willst, plane in Jahren, nicht in Wochen – und hol dir Menschen, die besser sind als du in ihrem Fach.'
+    },
+    merksatz:'Ein starkes Team schlägt einen einzelnen Star – erst recht, wenn der Star Teil des Teams ist.'
+  },
+  A5:{
+    area:'A', nr:5, title:'Die Rekordjahre 2000–2004', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'2000', label:'Titel 3',    icon:'pokal'},
+      {year:'2002', label:'17 Podien', icon:'stern'},
+      {year:'2003', label:'Titel 6',    icon:'stern'},
+      {year:'2004', label:'Titel 7',    icon:'pokal'},
+      {year:'2012', label:'Ende',       icon:'herz'}
+    ],
+    steps:[
+      {k:'Fünf Titel in Folge', text:'Von 2000 bis 2004 wird Schumacher jedes Jahr Weltmeister. So eine Serie hatte es in der Formel 1 noch nie gegeben.'},
+      {k:'Immer auf dem Podium', text:'2002 steht er in allen 17 Rennen auf dem Podium und gewinnt elf davon. Schon im Juli steht er als Weltmeister fest.'},
+      {k:'Neuer Rekord', text:'2003 holt er seinen sechsten Titel und überholt damit Juan Manuel Fangio, der seit den 1950er-Jahren fünf Titel hielt.'},
+      {k:'Die Bestmarke', text:'2004 gewinnt er 13 von 18 Rennen und wird zum siebten Mal Weltmeister. Am Ende seiner Laufbahn stehen 91 Siege in 306 Rennen.'},
+      {k:'Abschied', text:'2006 hört er zum ersten Mal auf, von 2010 bis 2012 fährt er noch einmal für Mercedes. Seit seinem schweren Skiunfall im Dezember 2013 schützt seine Familie seine Privatsphäre.'}
+    ],
+    boxes:{
+      was:'Die erfolgreichsten Jahre von Michael Schumacher mit Ferrari und seine Rekorde.',
+      wie:'Das Team blieb zusammen, Auto und Fahrer wurden jedes Jahr ein Stück besser – und Schumacher ließ in keinem Rennen nach.',
+      bed:'7 Titel und 91 Siege waren lange Rekorde. Erst Lewis Hamilton zog 2020 bei den Titeln gleich und überholte ihn bei den Siegen. Rekorde fallen – die Leistung bleibt.',
+      tipp:'Wer oben ist, muss sich am meisten anstrengen. Schumacher arbeitete auch als Weltmeister weiter mit den Ingenieuren bis in den Abend.'
+    },
+    merksatz:'Dauerhafter Erfolg entsteht, wenn man nach dem Sieg genauso weiterarbeitet wie davor.'
+  },
+  A6:{
+    area:'A', nr:6, title:'Was wir von ihm lernen', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'Regel 1', label:'Üben',     icon:'kart'},
+      {year:'Regel 2', label:'Fitness',  icon:'hantel'},
+      {year:'Regel 3', label:'Daten',    icon:'daten'},
+      {year:'Regel 4', label:'Team',     icon:'team'},
+      {year:'Regel 5', label:'Grenzen',  icon:'waage'}
+    ],
+    steps:[
+      {k:'Früh und viel üben', text:'Tausende Runden auf der Kartbahn in Kerpen haben sein Gefühl für das Fahrzeug geformt. Am Anfang stand nicht Talent allein, sondern Wiederholung.'},
+      {k:'Fitter als alle', text:'Schumacher trainierte härter als die meisten Fahrer seiner Zeit. In langen, heißen Rennen war er am Ende noch frisch, wenn andere müde wurden.'},
+      {k:'Verstehen statt raten', text:'Nach dem Fahren setzte er sich mit den Ingenieuren zusammen und ging die Daten Kurve für Kurve durch. Er wollte genau wissen, wo noch Zeit zu holen war.'},
+      {k:'Menschen mitnehmen', text:'Er kannte die Mechaniker beim Namen und bedankte sich bei ihnen. So entstand ein Team, das jahrelang für ihn alles gab.'},
+      {k:'Ehrgeiz mit Grenzen', text:'Er machte auch große Fehler, etwa 1997 in Jerez. Daraus lernen wir: Ehrgeiz ist wichtig, aber Fairness gehört dazu.'}
+    ],
+    boxes:{
+      was:'Fünf Gewohnheiten, die Schumachers Erfolg erklären – und eine Warnung.',
+      wie:'Üben, fit bleiben, genau hinschauen, das Team stärken, fair bleiben.',
+      bed:'Diese Regeln gelten weit über den Rennsport hinaus: in der Schule, im Beruf und im Sport.',
+      tipp:'Such dir eine der fünf Regeln aus und probiere sie eine Woche lang bewusst aus.'
+    },
+    merksatz:'Talent bringt dich an den Start – Gewohnheiten bringen dich ins Ziel.'
+  },
+  B1:{
+    area:'B', nr:1, title:'Muhammad Ali', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1954', label:'Fahrrad',     icon:'fahrrad'},
+      {year:'1960', label:'Gold',        icon:'medaille'},
+      {year:'1964', label:'Weltmeister', icon:'handschuh'},
+      {year:'1967', label:'Haltung',     icon:'waage'},
+      {year:'1974', label:'Kinshasa',    icon:'pokal'}
+    ],
+    steps:[
+      {k:'Ein gestohlenes Fahrrad', text:'Cassius Clay ist 12 Jahre alt, als in Louisville (USA) sein Fahrrad gestohlen wird. Wütend meldet er es einem Polizisten. Der trainiert nebenbei Boxer und sagt: Bevor du jemanden verprügeln willst, lerne erst einmal boxen.'},
+      {k:'Olympiasieger', text:'Er trainiert fast jeden Tag. 1960 gewinnt er mit 18 Jahren bei den Olympischen Spielen in Rom die Goldmedaille.'},
+      {k:'Schweben und stechen', text:'1964 besiegt er überraschend Sonny Liston und wird mit 22 Jahren Weltmeister im Schwergewicht. Sein Motto: Schweben wie ein Schmetterling, stechen wie eine Biene. Kurz danach nennt er sich Muhammad Ali.'},
+      {k:'Nein zum Krieg', text:'1967 weigert er sich, als Soldat in den Vietnamkrieg zu gehen. Er verliert seinen Titel und darf über drei Jahre lang nicht boxen. 1971 gibt ihm das oberste Gericht der USA recht.'},
+      {k:'Das Comeback', text:'1974 boxt er in Kinshasa (heute Kongo) gegen den jüngeren und stärkeren George Foreman. Ali lässt ihn sich an den Seilen müde schlagen und gewinnt in Runde 8. Mit 32 Jahren ist er wieder Weltmeister.'}
+    ],
+    boxes:{
+      was:'Das Leben des Boxers Muhammad Ali (1942–2016), dreimal Weltmeister im Schwergewicht.',
+      wie:'Viel Training, große Schnelligkeit, Selbstvertrauen – und eine kluge Taktik gegen stärkere Gegner.',
+      bed:'Ali stand zu seiner Überzeugung, auch als es ihn Jahre seiner Laufbahn kostete. Deshalb gilt er bis heute als Vorbild weit über den Sport hinaus.',
+      tipp:'Wenn du nicht stärker bist, sei klüger. Ali gewann gegen Foreman nicht mit Kraft, sondern mit Geduld und Plan.'
+    },
+    merksatz:'Wer an sich glaubt und klug kämpft, kann auch Stärkere besiegen.'
+  },
+  B2:{
+    area:'B', nr:2, title:'Serena Williams', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'Compton', label:'Training',  icon:'schlaeger'},
+      {year:'1999', label:'1. Titel',     icon:'pokal'},
+      {year:'2003', label:'4 in Folge',   icon:'stern'},
+      {year:'2012', label:'Olympia',      icon:'medaille'},
+      {year:'2017', label:'23. Titel',    icon:'herz'}
+    ],
+    steps:[
+      {k:'Training auf Schlaglöchern', text:'Serena Williams wächst in Compton bei Los Angeles auf, einer Gegend mit viel Armut. Ihr Vater Richard trainiert sie und ihre Schwester Venus schon als kleine Kinder auf öffentlichen Plätzen mit kaputtem Belag – nach einem Plan, den er selbst geschrieben hat.'},
+      {k:'Mit 17 an der Spitze', text:'1999 gewinnt sie mit 17 Jahren die US Open – ihren ersten von vielen Grand-Slam-Titeln. Grand Slams sind die vier wichtigsten Turniere im Tennis.'},
+      {k:'Der Serena-Slam', text:'Von 2002 bis 2003 gewinnt sie alle vier Grand-Slam-Turniere hintereinander. Die Presse nennt das den „Serena-Slam“.'},
+      {k:'Gold in London', text:'2012 holt sie bei den Olympischen Spielen in London Gold im Einzel. Mit Venus gewinnt sie im Doppel insgesamt drei weitere Goldmedaillen.'},
+      {k:'Gewonnen – schwanger', text:'2017 gewinnt sie die Australian Open, während sie etwa in der achten Woche schwanger ist. Es ist ihr 23. Grand-Slam-Titel im Einzel, ein Rekord in der Profi-Zeit. 2022 beendet sie ihre Laufbahn.'}
+    ],
+    boxes:{
+      was:'Die Laufbahn von Serena Williams, einer der erfolgreichsten Tennisspielerinnen aller Zeiten.',
+      wie:'Früher Beginn, ein klarer Plan der Familie, enorme Kraft beim Aufschlag und ein starker Wille in engen Spielen.',
+      bed:'Sie kam nicht aus einem reichen Tennisclub, sondern von kaputten Plätzen. Herkunft entscheidet nicht über das Ziel.',
+      tipp:'Schreib deinen Plan auf. Richard Williams hatte ein Ziel auf Papier, lange bevor es jemand ernst nahm.'
+    },
+    merksatz:'Ein klarer Plan und tägliches Training schlagen schlechte Startbedingungen.'
+  },
+  B3:{
+    area:'B', nr:3, title:'Usain Bolt', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'2002', label:'Junioren',  icon:'medaille'},
+      {year:'Rücken', label:'Skoliose', icon:'kreuz'},
+      {year:'2008', label:'Peking',    icon:'stoppuhr'},
+      {year:'2009', label:'9,58 s',    icon:'blitz'},
+      {year:'2017', label:'Abschied',  icon:'stern'}
+    ],
+    steps:[
+      {k:'Vom Kricket zum Sprint', text:'Usain Bolt wächst auf dem Land in Jamaika auf und spielt am liebsten Kricket und Fußball. Ein Trainer bemerkt, wie schnell er ist. 2002 gewinnt er mit 15 Jahren die Junioren-Weltmeisterschaft über 200 Meter – vor heimischem Publikum in Kingston.'},
+      {k:'Ein krummer Rücken', text:'Bolt hat eine Skoliose: Seine Wirbelsäule ist leicht verbogen. Das führt oft zu Verletzungen. Mit gezieltem Training stärkt er seine Rumpfmuskeln, damit der Rücken hält.'},
+      {k:'Weltrekorde in Peking', text:'Bei den Olympischen Spielen 2008 in Peking gewinnt er die 100 Meter in 9,69 Sekunden und die 200 Meter in 19,30 Sekunden – beides Weltrekorde.'},
+      {k:'Der schnellste Mensch', text:'Ein Jahr später, bei der WM 2009 in Berlin, läuft er die 100 Meter in 9,58 Sekunden und die 200 Meter in 19,19 Sekunden. Beide Rekorde stehen bis heute.'},
+      {k:'Acht Mal Gold', text:'Bis 2016 gewinnt er insgesamt acht olympische Goldmedaillen. 2017 beendet er seine Laufbahn.'}
+    ],
+    boxes:{
+      was:'Die Laufbahn von Usain Bolt, dem Weltrekordhalter über 100 und 200 Meter.',
+      wie:'Großes Talent, aber auch gezieltes Krafttraining gegen seine Rückenschwäche – und Gelassenheit vor dem Start.',
+      bed:'Selbst der schnellste Mensch der Welt hatte eine körperliche Schwäche. Er hat sie nicht versteckt, sondern gezielt daran gearbeitet.',
+      tipp:'Kenne deine Schwachstelle und trainiere sie extra. Bolt wäre ohne Rumpftraining wohl nie so lange gesund geblieben.'
+    },
+    merksatz:'Talent bringt Tempo – Training an den Schwächen bringt Ausdauer.'
+  },
+  B4:{
+    area:'B', nr:4, title:'Dirk Nowitzki', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1994', label:'Mentor',    icon:'team'},
+      {year:'1998', label:'NBA',       icon:'korb'},
+      {year:'2007', label:'Rückschlag', icon:'blitz'},
+      {year:'2011', label:'Meister',   icon:'pokal'},
+      {year:'2019', label:'21 Jahre',  icon:'herz'}
+    ],
+    steps:[
+      {k:'Der Mentor', text:'Dirk Nowitzki, geboren 1978 in Würzburg, fällt mit 15 Jahren dem ehemaligen Nationalspieler Holger Geschwindner auf. Der trainiert ihn jahrelang persönlich – mit einem Wurf, der nach Gesetzen der Physik berechnet ist, und mit Musik und Büchern für den Kopf.'},
+      {k:'Sprung in die NBA', text:'1998 holen ihn die Dallas Mavericks in die nordamerikanische Profiliga NBA. Das erste Jahr ist hart: Er spielt schwach und denkt sogar ans Aufgeben.'},
+      {k:'Die bitterste Niederlage', text:'2006 verliert Dallas das Finale. 2007 wird Dirk als erster Europäer zum wertvollsten Spieler der Saison gewählt – doch sein Team scheidet schon in der ersten Runde gegen einen klaren Außenseiter aus.'},
+      {k:'Endlich Meister', text:'2011 gewinnt er mit Dallas die Meisterschaft gegen Miami – genau den Gegner von 2006. Er wird bester Spieler der Finalserie. Berühmt ist sein Wurf auf einem Bein nach hinten fallend.'},
+      {k:'Treu bis zum Schluss', text:'Er spielt 21 Jahre lang nur für Dallas, so lange wie noch nie ein Spieler für nur ein Team in der NBA. 2019 beendet er seine Laufbahn mit über 31.000 Punkten.'}
+    ],
+    boxes:{
+      was:'Die Laufbahn von Dirk Nowitzki, dem erfolgreichsten deutschen Basketballspieler.',
+      wie:'Ein Mentor mit eigenen Methoden, tausende Würfe im Training und der Mut, nach Niederlagen weiterzumachen.',
+      bed:'Nowitzki wurde erst nach mehreren bitteren Niederlagen Meister. Gerade das macht seinen Titel so besonders.',
+      tipp:'Such dir einen Mentor – jemanden, der schon weiter ist und dich ehrlich fördert.'
+    },
+    merksatz:'Niederlagen sind kein Ende, sondern Training für den großen Sieg.'
+  },
+  B5:{
+    area:'B', nr:5, title:'Lionel Messi', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'Mit 10', label:'Diagnose',   icon:'kreuz'},
+      {year:'2000', label:'Serviette',    icon:'papier'},
+      {year:'2004', label:'Debüt',        icon:'ball'},
+      {year:'2016', label:'Rücktritt',    icon:'blitz'},
+      {year:'2022', label:'Weltmeister',  icon:'pokal'}
+    ],
+    steps:[
+      {k:'Zu klein?', text:'Lionel Messi wird 1987 in Rosario (Argentinien) geboren. Mit etwa zehn Jahren stellen Ärzte fest: Sein Körper bildet zu wenig Wachstumshormon. Die Behandlung mit täglichen Spritzen ist teuer, die Familie kann sie kaum bezahlen.'},
+      {k:'Vertrag auf einer Serviette', text:'Im Jahr 2000 lädt der FC Barcelona den 13-Jährigen zum Probetraining ein. Der Sportdirektor ist so begeistert, dass er die Zusage spontan auf eine Papierserviette schreibt. Der Verein übernimmt die Behandlung, die Familie zieht nach Spanien.'},
+      {k:'Debüt mit 17', text:'2004 spielt er zum ersten Mal für die Profis des FC Barcelona. In den folgenden Jahren wird er zum besten Torschützen der Vereinsgeschichte.'},
+      {k:'Drei verlorene Finals', text:'Mit Argentinien verliert er 2014 das WM-Finale und zwei Finals der Südamerika-Meisterschaft. 2016 erklärt er enttäuscht seinen Rücktritt aus der Nationalmannschaft – und kehrt wenige Wochen später zurück.'},
+      {k:'Weltmeister', text:'2021 gewinnt er mit Argentinien die Südamerika-Meisterschaft, 2022 in Katar endlich die Weltmeisterschaft. Er wird zum besten Spieler des Turniers gewählt. Den Ballon d’Or als bester Spieler der Welt gewinnt er insgesamt achtmal.'}
+    ],
+    boxes:{
+      was:'Die Laufbahn von Lionel Messi, einem der besten Fußballer aller Zeiten.',
+      wie:'Er machte aus seiner geringen Größe einen Vorteil: tiefer Schwerpunkt, schnelle Richtungswechsel, enge Ballführung.',
+      bed:'Ohne Behandlung und ohne einen Verein, der an ihn glaubte, wäre seine Laufbahn vielleicht nie zustande gekommen. Und selbst er brauchte viele Anläufe bis zum WM-Titel.',
+      tipp:'Wenn du aufgeben willst, mach eine Pause – aber triff die Entscheidung nicht im ersten Ärger. Messi kam zurück und wurde Weltmeister.'
+    },
+    merksatz:'Was wie eine Schwäche aussieht, kann zur größten Stärke werden.'
+  },
+  C1:{
+    area:'C', nr:1, title:'Marie Curie', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1867', label:'Warschau',   icon:'haus'},
+      {year:'1891', label:'Paris',      icon:'buch'},
+      {year:'1898', label:'Radium',     icon:'atom'},
+      {year:'1903', label:'Nobelpreis', icon:'medaille'},
+      {year:'1911', label:'2. Nobel',   icon:'stern'}
+    ],
+    steps:[
+      {k:'Studieren verboten', text:'Maria Skłodowska wird 1867 in Warschau geboren. Frauen dürfen dort nicht an die Universität. Sie lernt heimlich an einer verbotenen Untergrund-Uni und arbeitet jahrelang als Hauslehrerin, um das Medizinstudium ihrer Schwester in Paris zu bezahlen. Danach hilft die Schwester ihr.'},
+      {k:'Arm, aber neugierig', text:'1891 geht sie nach Paris und studiert an der Sorbonne Physik und Mathematik. Sie wohnt in einer kalten Dachkammer und hat oft kaum Geld für Essen – und schließt trotzdem als Beste ab.'},
+      {k:'Zwei neue Elemente', text:'Mit ihrem Mann Pierre Curie untersucht sie strahlende Stoffe. 1898 entdecken die beiden zwei neue chemische Elemente: Polonium und Radium. Für die Strahlung prägt sie das Wort „Radioaktivität“.'},
+      {k:'Die erste Frau', text:'1903 bekommt sie als erste Frau überhaupt einen Nobelpreis, zusammen mit Pierre und Henri Becquerel. Nach Pierres Unfalltod 1906 wird sie die erste Professorin an der Sorbonne.'},
+      {k:'Zwei Nobelpreise', text:'1911 erhält sie einen zweiten Nobelpreis, diesmal in Chemie. Sie ist bis heute der einzige Mensch mit Nobelpreisen in zwei verschiedenen Naturwissenschaften. Im Ersten Weltkrieg baut sie Röntgenwagen für verwundete Soldaten.'}
+    ],
+    boxes:{
+      was:'Das Leben der Physikerin und Chemikerin Marie Curie (1867–1934).',
+      wie:'Sie lernte trotz Verbot, half ihrer Schwester und bekam dann selbst Hilfe, arbeitete unermüdlich im Labor und teilte ihr Wissen.',
+      bed:'Curie musste viel mehr Hindernisse überwinden als ihre männlichen Kollegen. Ihre Forschung legte die Grundlage für Strahlentherapie gegen Krebs. Die Strahlung, die sie erforschte, schadete aber auch ihrer eigenen Gesundheit.',
+      tipp:'Helft euch gegenseitig: Die Schwestern finanzierten erst die eine, dann die andere. Allein hätte es keine geschafft.'
+    },
+    merksatz:'Neugier und Ausdauer können auch Türen öffnen, die verschlossen sind.'
+  },
+  C2:{
+    area:'C', nr:2, title:'Albert Einstein', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1879', label:'Ulm',          icon:'haus'},
+      {year:'1895', label:'Prüfung', icon:'blitz'},
+      {year:'1902', label:'Patentamt',    icon:'papier'},
+      {year:'1905', label:'Wunderjahr',   icon:'formel'},
+      {year:'1921', label:'Nobelpreis',   icon:'medaille'}
+    ],
+    steps:[
+      {k:'Ein Kind mit Fragen', text:'Albert Einstein wird 1879 in Ulm geboren und wächst in München auf. Ein Kompass, den ihm sein Vater schenkt, fasziniert ihn: Welche unsichtbare Kraft bewegt die Nadel? In Mathe ist er übrigens sehr gut – das Gerücht, er sei in Mathe schlecht gewesen, stimmt nicht.'},
+      {k:'Durch die Prüfung gefallen', text:'Das strenge Auswendiglernen am Gymnasium mag er nicht und verlässt die Schule ohne Abschluss. 1895 fällt er mit 16 Jahren durch die Aufnahmeprüfung der Hochschule in Zürich – in Mathe und Physik ist er stark, in anderen Fächern nicht. Er holt das Abitur in der Schweiz nach und studiert dann doch in Zürich.'},
+      {k:'Keine Stelle an der Uni', text:'Nach dem Studium findet er keine Stelle an einer Universität. Ab 1902 prüft er im Patentamt in Bern Erfindungen. In seiner freien Zeit denkt er über Physik nach.'},
+      {k:'Das Wunderjahr', text:'1905 veröffentlicht er als Angestellter im Patentamt vier Arbeiten, die die Physik verändern – darunter die spezielle Relativitätstheorie und die berühmte Formel E = mc².'},
+      {k:'Weltberühmt', text:'1915 folgt die allgemeine Relativitätstheorie. Für seine Erklärung des Lichts bekommt er den Nobelpreis für das Jahr 1921. 1933 muss er vor den Nationalsozialisten fliehen und lebt bis zu seinem Tod 1955 in den USA.'}
+    ],
+    boxes:{
+      was:'Das Leben des Physikers Albert Einstein (1879–1955).',
+      wie:'Er stellte einfache Fragen und dachte sie mit Gedankenexperimenten ganz zu Ende – zum Beispiel: Wie sähe die Welt aus, wenn ich auf einem Lichtstrahl reiten würde?',
+      bed:'Seine größten Ideen hatte er nicht an einer berühmten Universität, sondern neben einem ganz normalen Job. Ein Umweg kann zum Ziel führen.',
+      tipp:'Lerne Dinge zu verstehen, nicht nur auswendig. Frag immer wieder „Warum?“.'
+    },
+    merksatz:'Neugier ist wichtiger als ein perfekter Lebenslauf.'
+  },
+  C3:{
+    area:'C', nr:3, title:'Bertha Benz', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1849', label:'Pforzheim',  icon:'haus'},
+      {year:'1872', label:'Mitgift',    icon:'muenze'},
+      {year:'1886', label:'Patent',     icon:'papier'},
+      {year:'1888', label:'106 km',     icon:'motorwagen'},
+      {year:'Wiesloch', label:'Tanken', icon:'tropfen'}
+    ],
+    steps:[
+      {k:'„Leider nur ein Mädchen“', text:'Bertha Ringer kommt 1849 in Pforzheim zur Welt. Ihr Vater soll in die Familienbibel geschrieben haben: „Leider wieder nur ein Mädchen.“ Bertha interessiert sich trotzdem früh für Technik.'},
+      {k:'Sie glaubt an die Idee', text:'Sie heiratet 1872 den Ingenieur Carl Benz. Schon vorher steckt sie ihr Erbe in seine Werkstatt. Als Frau durfte sie damals nicht einmal selbst Geschäftspartnerin werden.'},
+      {k:'Keiner will es kaufen', text:'1886 meldet Carl seinen Motorwagen als Patent an – das erste Auto der Welt. Doch die Leute halten es für einen lauten Spielzeugwagen. Niemand kauft es, Carl zweifelt.'},
+      {k:'Die erste lange Fahrt', text:'Im August 1888 fährt Bertha frühmorgens mit ihren Söhnen Eugen und Richard heimlich los – von Mannheim nach Pforzheim, rund 106 Kilometer. Noch nie ist jemand so weit mit einem Auto gefahren. Bergauf müssen die Söhne schieben.'},
+      {k:'Pannen selbst behoben', text:'In der Apotheke in Wiesloch kauft sie Waschbenzin als Treibstoff – die erste „Tankstelle“ der Welt. Eine verstopfte Leitung reinigt sie mit ihrer Hutnadel, die Bremsen lässt sie beim Schuster mit Leder belegen. Die Fahrt beweist: Das Auto taugt für den Alltag.'}
+    ],
+    boxes:{
+      was:'Die Geschichte von Bertha Benz (1849–1944), die mit der ersten Fernfahrt der Welt das Auto bekannt machte.',
+      wie:'Sie investierte in eine Idee, an die keiner glaubte, und bewies mit einer mutigen Tat, dass sie funktioniert.',
+      bed:'Eine Erfindung allein reicht nicht. Jemand muss zeigen, wofür sie gut ist. Nach ihrer Fahrt verbesserte Carl das Auto, zum Beispiel mit einem Gang für Steigungen.',
+      tipp:'Zeig es, statt nur darüber zu reden. Eine einzige echte Probe überzeugt mehr als hundert Erklärungen.'
+    },
+    merksatz:'Wer an eine Idee glaubt, muss sie manchmal selbst beweisen.'
+  },
+  C4:{
+    area:'C', nr:4, title:'Thomas Edison', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1859', label:'Zeitungen',  icon:'buch'},
+      {year:'1869', label:'1. Patent',  icon:'werkzeug'},
+      {year:'1876', label:'Labor',      icon:'team'},
+      {year:'1879', label:'Glühbirne',  icon:'birne'},
+      {year:'1882', label:'Strom',      icon:'blitz'}
+    ],
+    steps:[
+      {k:'Kaum Schule', text:'Thomas Edison wird 1847 in den USA geboren. Er geht nur wenige Monate zur Schule, danach unterrichtet ihn seine Mutter zu Hause. Mit 12 Jahren verkauft er Zeitungen im Zug und richtet sich im Gepäckwagen ein kleines Labor ein. Er hört schlecht – das stört ihn beim Tüfteln wenig.'},
+      {k:'Eine Erfindung, die keiner will', text:'1869 bekommt er sein erstes Patent: ein Gerät, das Abstimmungen schneller zählt. Doch die Politiker wollen es nicht. Edison lernt daraus: Er erfindet nur noch Dinge, die Menschen wirklich brauchen.'},
+      {k:'Die Erfinder-Fabrik', text:'1876 gründet er in Menlo Park ein großes Labor mit vielen Mitarbeitern. Es ist eines der ersten Forschungslabore, in denen ein ganzes Team gemeinsam an Erfindungen arbeitet.'},
+      {k:'Tausende Versuche', text:'1879 bringt er eine Glühbirne zum Leuchten, die lange hält. Dafür testet sein Team tausende Materialien für den Glühfaden. Ihm wird der Satz zugeschrieben: „Ich bin nicht gescheitert. Ich habe 10.000 Wege gefunden, die nicht funktionieren.“'},
+      {k:'Licht für die Stadt', text:'Die Glühbirne hatten auch andere erfunden – Edison machte sie praktisch und baute 1882 in New York eines der ersten Kraftwerke, um ganze Straßen mit Strom zu versorgen. Am Ende hat er 1.093 Patente in den USA.'}
+    ],
+    boxes:{
+      was:'Das Leben des Erfinders und Unternehmers Thomas Edison (1847–1931).',
+      wie:'Viele Versuche hintereinander, ein ganzes Team statt eines einzelnen Genies und der Blick darauf, was Menschen wirklich brauchen.',
+      bed:'Fehlschläge gehören zum Erfinden dazu. Jeder misslungene Versuch zeigt einen Weg, der nicht funktioniert – und bringt einen dem richtigen näher.',
+      tipp:'Frag vor einem Projekt: Wer braucht das? Edisons erste Erfindung scheiterte genau an dieser Frage.'
+    },
+    merksatz:'Erfolg ist oft nur der letzte von vielen Versuchen.'
+  },
+  C5:{
+    area:'C', nr:5, title:'Katalin Karikó', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1955', label:'Ungarn',     icon:'haus'},
+      {year:'1985', label:'Teddybär',   icon:'teddy'},
+      {year:'1995', label:'Tiefpunkt', icon:'blitz'},
+      {year:'2005', label:'Durchbruch', icon:'dna'},
+      {year:'2023', label:'Nobelpreis', icon:'medaille'}
+    ],
+    steps:[
+      {k:'Eine Idee aus Ungarn', text:'Katalin Karikó wird 1955 in Ungarn geboren und wächst in einfachen Verhältnissen auf. Sie studiert Biologie und forscht an mRNA – den Bauplänen, mit denen Zellen Eiweiße herstellen.'},
+      {k:'Geld im Teddybär', text:'1985 fehlt ihrem Labor das Geld. Sie wandert mit Mann und kleiner Tochter in die USA aus. Ihr Erspartes näht sie in den Teddybären der Tochter ein, weil man nur wenig Geld aus dem Land mitnehmen durfte.'},
+      {k:'Immer wieder Nein', text:'An der Universität in Philadelphia werden ihre Anträge auf Forschungsgeld immer wieder abgelehnt. Kaum jemand glaubt an mRNA. 1995 wird sie sogar auf eine niedrigere Stelle zurückgestuft. Sie macht trotzdem weiter.'},
+      {k:'Der Durchbruch', text:'2005 findet sie mit dem Immunologen Drew Weissman heraus, wie man mRNA leicht verändert, damit der Körper sie nicht sofort bekämpft. Die Fachwelt nimmt das zunächst kaum wahr.'},
+      {k:'Spät, aber gewaltig', text:'2020 werden mit ihrer Methode in Rekordzeit die mRNA-Impfstoffe gegen Corona entwickelt, unter anderem bei BioNTech in Mainz, wo sie damals arbeitet. 2023 bekommen Karikó und Weissman den Nobelpreis für Medizin.'}
+    ],
+    boxes:{
+      was:'Die Geschichte der Biochemikerin Katalin Karikó, deren Forschung die mRNA-Impfstoffe möglich machte.',
+      wie:'Jahrzehntelang an einer Idee festhalten, Partner suchen, die ergänzen, was einem selbst fehlt, und sich von Ablehnung nicht stoppen lassen.',
+      bed:'Ihre Arbeit wurde über 20 Jahre lang kaum beachtet. Ihr Erfolg zeigt, dass gute Ideen manchmal sehr viel Zeit brauchen.',
+      tipp:'Ein Nein bewertet oft nur den Zeitpunkt, nicht deine Idee. Mach weiter, wenn du gute Gründe hast.'
+    },
+    merksatz:'Ausdauer ist, auch nach dem hundertsten Nein noch einmal anzufangen.'
+  },
+  D1:{
+    area:'D', nr:1, title:'Henry Ford', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1879', label:'Detroit',    icon:'werkzeug'},
+      {year:'1901', label:'Pleite',     icon:'blitz'},
+      {year:'1908', label:'Modell T',   icon:'auto'},
+      {year:'1913', label:'Fließband',  icon:'fliessband'},
+      {year:'1914', label:'5 Dollar',   icon:'muenze'}
+    ],
+    steps:[
+      {k:'Der Bastler vom Bauernhof', text:'Henry Ford wird 1863 auf einer Farm in Michigan (USA) geboren. Statt Landwirt zu werden, nimmt er lieber Uhren auseinander. Mit 16 Jahren geht er nach Detroit und lernt Maschinenbau.'},
+      {k:'Zweimal gescheitert', text:'1896 baut er sein erstes eigenes Auto. Seine ersten beiden Autofirmen scheitern jedoch – die erste geht 1901 pleite. Erst beim dritten Versuch, 1903, gründet er die Ford Motor Company.'},
+      {k:'Ein Auto für alle', text:'1908 bringt er das Modell T heraus: einfach, robust und für normale Familien gedacht. Bis dahin waren Autos ein Spielzeug für Reiche.'},
+      {k:'Das Fließband', text:'1913 führt er in seiner Fabrik das bewegliche Fließband ein. Das Auto wandert zu den Arbeitern, nicht umgekehrt. Ein Fahrgestell zu montieren dauert statt gut 12 Stunden nur noch etwa 1,5 Stunden. Das Modell T wird dadurch immer billiger.'},
+      {k:'Löhne und Schatten', text:'1914 verdoppelt er den Lohn auf 5 Dollar am Tag – so können sich seine Arbeiter selbst ein Auto leisten. Bis 1927 werden rund 15 Millionen Modell T gebaut. Seine dunkle Seite: Ford verbreitete in seiner Zeitung judenfeindliche Hetze.'}
+    ],
+    boxes:{
+      was:'Das Leben des Unternehmers Henry Ford (1863–1947), der das Auto für viele Menschen bezahlbar machte.',
+      wie:'Ein einfaches Produkt, eine schlaue Fertigung am Fließband und gute Löhne, damit auch die eigenen Arbeiter Kunden werden.',
+      bed:'Ford zeigt, dass Erfolg nicht im ersten Versuch kommen muss. Er zeigt aber auch: Ein erfolgreicher Mensch ist nicht automatisch ein gutes Vorbild in allem.',
+      tipp:'Mach es einfacher, nicht komplizierter. Fords Erfolg kam aus einem schlichten Auto, das für viele bezahlbar war.'
+    },
+    merksatz:'Wer etwas einfacher und günstiger macht, kann die Welt verändern.'
+  },
+  D2:{
+    area:'D', nr:2, title:'Coco Chanel', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1895', label:'Waisenhaus', icon:'nadel'},
+      {year:'1910', label:'Hutladen',   icon:'hut'},
+      {year:'1921', label:'No. 5',      icon:'flakon'},
+      {year:'1926', label:'Schwarz',    icon:'kleid'},
+      {year:'1954', label:'Comeback',   icon:'stern'}
+    ],
+    steps:[
+      {k:'Nähen im Waisenhaus', text:'Gabrielle Chanel wird 1883 in Frankreich geboren. Als sie elf Jahre alt ist, stirbt ihre Mutter, der Vater gibt sie in ein Waisenhaus in einem Kloster. Dort lernt sie nähen. Später singt sie in Cafés, daher stammt ihr Spitzname „Coco“.'},
+      {k:'Ein kleiner Hutladen', text:'1910 eröffnet sie mit Geld eines Freundes einen Hutladen in Paris. Ihre Hüte sind schlicht, ohne Federn und Früchte – das ist neu und gefällt.'},
+      {k:'Bequem statt eng', text:'Damals tragen Frauen enge Korsetts. Chanel näht bequeme Kleider aus Jersey, einem weichen Stoff, den man bisher nur für Unterwäsche nahm. 1921 bringt sie das Parfüm Chanel No. 5 heraus, das bis heute eines der bekanntesten der Welt ist.'},
+      {k:'Das kleine Schwarze', text:'1926 entwirft sie ein schlichtes schwarzes Kleid. Schwarz war bis dahin die Farbe der Trauer – nun wird es zum Klassiker, den Frauen zu vielen Anlässen tragen können.'},
+      {k:'Comeback mit 71', text:'Im Zweiten Weltkrieg arbeitet sie mit den deutschen Besatzern zusammen – ein dunkles Kapitel. Danach schließt sie ihr Modehaus. 1954 kehrt sie mit 71 Jahren zurück und hat mit dem Chanel-Kostüm noch einmal großen Erfolg.'}
+    ],
+    boxes:{
+      was:'Das Leben der Modeschöpferin Coco Chanel (1883–1971).',
+      wie:'Sie beobachtete, was Frauen im Alltag brauchten, und machte Mode bequem, schlicht und praktisch.',
+      bed:'Chanel kam aus dem Waisenhaus und baute eine Weltmarke auf. Ihre Zusammenarbeit mit den Nationalsozialisten zeigt aber, dass auch große Erfolge dunkle Seiten haben können.',
+      tipp:'Frag dich: Was stört die Menschen an etwas, das alle für normal halten? Für Chanel war es das enge Korsett.'
+    },
+    merksatz:'Wer ein echtes Alltagsproblem löst, schafft etwas, das bleibt.'
+  },
+  D3:{
+    area:'D', nr:3, title:'Steve Jobs', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1976', label:'Garage',     icon:'haus'},
+      {year:'1984', label:'Macintosh',  icon:'computer'},
+      {year:'1985', label:'Rauswurf',   icon:'blitz'},
+      {year:'1997', label:'Rückkehr',   icon:'herz'},
+      {year:'2007', label:'iPhone',     icon:'handy'}
+    ],
+    steps:[
+      {k:'Start in der Garage', text:'Steve Jobs wird 1955 in San Francisco geboren und als Baby adoptiert. Er bricht sein Studium nach einem Semester ab, besucht aber weiter Kurse, die ihn interessieren – etwa Schönschrift. 1976 gründet er mit seinem Freund Steve Wozniak die Firma Apple, angefangen wird in der Garage seiner Eltern.'},
+      {k:'Der Macintosh', text:'1984 bringt Apple den Macintosh heraus: einen Computer, den man mit einer Maus und Bildern auf dem Bildschirm bedient statt mit Befehlen. Die schönen Schriften darauf gehen auf seinen Schönschrift-Kurs zurück.'},
+      {k:'Aus der eigenen Firma geworfen', text:'1985 verliert Jobs einen Machtkampf und muss Apple verlassen – mit 30 Jahren, aus der Firma, die er selbst gegründet hat. Er nennt das später eine der besten Erfahrungen seines Lebens.'},
+      {k:'Neustart', text:'Er gründet die Computerfirma NeXT und kauft das Trickfilmstudio Pixar, das 1995 mit „Toy Story“ den ersten komplett am Computer erstellten Kinofilm herausbringt. 1997 holt das fast pleite gegangene Apple ihn zurück.'},
+      {k:'Das iPhone', text:'Es folgen der iMac, der iPod und 2007 das iPhone, das die Handywelt verändert. Jobs galt als genialer, aber auch sehr harter und schwieriger Chef. Er stirbt 2011 an Krebs.'}
+    ],
+    boxes:{
+      was:'Das Leben von Steve Jobs (1955–2011), Mitgründer von Apple.',
+      wie:'Technik einfach und schön machen, viel weglassen und ein Produkt erst zeigen, wenn es wirklich gut ist.',
+      bed:'Jobs wurde aus seiner eigenen Firma geworfen und kam stärker zurück. Seine Erfahrungen bei NeXT und Pixar waren die Grundlage für Apples Neuanfang.',
+      tipp:'Lerne, was dich interessiert, auch wenn es nutzlos scheint. Jobs’ Schönschrift-Kurs wurde Jahre später wichtig.'
+    },
+    merksatz:'Ein Rauswurf kann der Anfang von etwas Größerem sein.'
+  },
+  D4:{
+    area:'D', nr:4, title:'Oprah Winfrey', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1954', label:'Mississippi', icon:'haus'},
+      {year:'1968', label:'Bücher',      icon:'buch'},
+      {year:'1977', label:'Abgesetzt',   icon:'blitz'},
+      {year:'1986', label:'Die Show',    icon:'mikrofon'},
+      {year:'1988', label:'Harpo', icon:'stern'}
+    ],
+    steps:[
+      {k:'Eine schwere Kindheit', text:'Oprah Winfrey wird 1954 in Mississippi (USA) geboren. Sie wächst sehr arm auf und erlebt als Kind Gewalt. Ihre Großmutter bringt ihr früh das Lesen bei.'},
+      {k:'Ein Buch pro Woche', text:'Mit 14 Jahren zieht sie zu ihrem Vater nach Nashville. Er ist streng: Jede Woche muss sie ein Buch lesen und eine Zusammenfassung schreiben. In der Schule wird sie besser, mit 19 Jahren liest sie schon Nachrichten im Fernsehen.'},
+      {k:'Abgesetzt', text:'1977 wird sie in Baltimore als Nachrichtensprecherin abgesetzt – sie sei zu gefühlvoll für die Nachrichten. Stattdessen bekommt sie eine Talkshow. Genau dort zeigt sich ihre Stärke: Sie kann Menschen zuhören.'},
+      {k:'Die Oprah Winfrey Show', text:'1986 läuft ihre eigene Show in den ganzen USA. Sie bleibt 25 Jahre lang auf Sendung und ist lange die meistgesehene Talkshow des Landes.'},
+      {k:'Die eigene Firma', text:'1988 gründet sie ihre eigene Produktionsfirma Harpo – ihr Vorname rückwärts gelesen. So gehört ihr die Show selbst. Später wird sie die erste schwarze Milliardärin und gründet eine Schule für Mädchen in Südafrika.'}
+    ],
+    boxes:{
+      was:'Das Leben der Moderatorin und Unternehmerin Oprah Winfrey.',
+      wie:'Viel lesen, Menschen ernsthaft zuhören und die eigenen Rechte an der Arbeit behalten.',
+      bed:'Was ein Chef als Schwäche sah – ihre Gefühle zu zeigen –, wurde in der Talkshow zu ihrer größten Stärke. Der richtige Platz macht den Unterschied.',
+      tipp:'Lies regelmäßig. Oprahs Vater verlangte ein Buch pro Woche – für sie der Wendepunkt in der Schule.'
+    },
+    merksatz:'Manchmal ist eine Niederlage nur der Weg an den richtigen Platz.'
+  },
+  E1:{
+    area:'E', nr:1, title:'Nelson Mandela', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1918', label:'Transkei',   icon:'haus'},
+      {year:'1944', label:'ANC',        icon:'team'},
+      {year:'1964', label:'Lebenslang', icon:'kreuz'},
+      {year:'1990', label:'Frei',       icon:'blitz'},
+      {year:'1994', label:'Präsident',  icon:'pokal'}
+    ],
+    steps:[
+      {k:'Vom Dorf in die Politik', text:'Nelson Mandela wird 1918 in Südafrika geboren, als Sohn eines Dorfältesten. Er studiert Jura und erlebt täglich, wie das Apartheid-System Schwarze und Weiße streng trennt und benachteiligt.'},
+      {k:'Widerstand organisieren', text:'1944 tritt er dem African National Congress (ANC) bei, einer Bewegung gegen die Apartheid. Er organisiert gewaltfreien Widerstand, später auch bewaffnete Aktionen gegen Anlagen, nicht gegen Menschen.'},
+      {k:'27 Jahre Gefängnis', text:'1964 wird er zu lebenslanger Haft verurteilt. Die meiste Zeit verbringt er auf Robben Island, einer Gefängnisinsel. Trotzdem bleibt er die wichtigste Symbolfigur des Widerstands.'},
+      {k:'Die Freilassung', text:'Nach 27 Jahren wird er 1990 freigelassen. Millionen Menschen weltweit verfolgen den Moment im Fernsehen. Statt Rache zu fordern, ruft er zur Versöhnung zwischen Schwarzen und Weißen auf.'},
+      {k:'Präsident', text:'1994 finden die ersten freien Wahlen Südafrikas statt, an denen auch Schwarze teilnehmen dürfen. Mandela wird zum ersten schwarzen Präsidenten des Landes gewählt. 1993 hatte er zusammen mit Frederik de Klerk den Friedensnobelpreis erhalten.'}
+    ],
+    boxes:{
+      was:'Das Leben von Nelson Mandela (1918–2013), der die Apartheid in Südafrika überwinden half.',
+      wie:'Jahrzehntelanges Festhalten an einem Ziel, auch im Gefängnis, und der Mut, nach der Freilassung auf Versöhnung statt Rache zu setzen.',
+      bed:'Mandela zeigt, dass Haltung Zeit braucht. 27 Jahre Gefängnis änderten seine Überzeugung nicht – aber sie änderten, wie er ans Ziel kommen wollte: ohne Rache.',
+      tipp:'Wenn du im Recht bist, musst du trotzdem geduldig bleiben. Manchmal dauert Gerechtigkeit Jahrzehnte.'
+    },
+    merksatz:'Wahre Stärke zeigt sich darin, nach dem Sieg nicht Rache, sondern Versöhnung zu suchen.'
+  },
+  E2:{
+    area:'E', nr:2, title:'Malala Yousafzai', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1997', label:'Swat-Tal',   icon:'haus'},
+      {year:'2009', label:'Blog',       icon:'buch'},
+      {year:'2012', label:'Attentat',   icon:'kreuz'},
+      {year:'2013', label:'UN-Rede',    icon:'mikrofon'},
+      {year:'2014', label:'Nobelpreis', icon:'medaille'}
+    ],
+    steps:[
+      {k:'Eine Schule für Mädchen', text:'Malala Yousafzai wird 1997 im Swat-Tal in Pakistan geboren. Ihr Vater betreibt eine Schule und setzt sich dafür ein, dass auch Mädchen lernen dürfen.'},
+      {k:'Heimlich schreiben', text:'2009 übernehmen radikale Taliban-Kämpfer die Kontrolle über die Region und verbieten Mädchen den Schulbesuch. Mit elf Jahren schreibt Malala unter falschem Namen einen Blog für die BBC über das Leben unter den Taliban.'},
+      {k:'Der Anschlag', text:'2012 steigt ein bewaffneter Mann in ihren Schulbus und schießt ihr in den Kopf, weil sie sich für Mädchenbildung einsetzt. Sie überlebt nur knapp und wird in einem Krankenhaus in Großbritannien behandelt.'},
+      {k:'Vor den Vereinten Nationen', text:'2013 hält sie vor den Vereinten Nationen eine Rede für das Recht aller Kinder auf Bildung. Ihr Satz wird berühmt: Ein Kind, ein Lehrer, ein Buch und ein Stift können die Welt verändern.'},
+      {k:'Jüngste Nobelpreisträgerin', text:'2014 erhält sie mit 17 Jahren den Friedensnobelpreis – als bis heute jüngste Person überhaupt. Sie teilt ihn sich mit dem indischen Kinderrechtler Kailash Satyarthi und setzt ihren Einsatz für Mädchenbildung fort.'}
+    ],
+    boxes:{
+      was:'Die Geschichte von Malala Yousafzai, die sich für das Recht von Mädchen auf Bildung einsetzt.',
+      wie:'Sie sprach offen über Unrecht, auch als es lebensgefährlich wurde, und ließ sich davon nicht stoppen.',
+      bed:'Ein Attentat sollte sie zum Schweigen bringen. Stattdessen wurde ihre Stimme danach weltweit gehört.',
+      tipp:'Deine Stimme zählt, auch wenn du jung bist. Malala war elf, als sie anfing zu schreiben.'
+    },
+    merksatz:'Eine einzelne Stimme kann gehört werden, wenn sie für etwas Wichtiges spricht.'
+  },
+  E3:{
+    area:'E', nr:3, title:'Mahatma Gandhi', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1869', label:'Indien',     icon:'haus'},
+      {year:'1893', label:'Südafrika',  icon:'blitz'},
+      {year:'1915', label:'Rückkehr',   icon:'team'},
+      {year:'1930', label:'Salzmarsch', icon:'tropfen'},
+      {year:'1947', label:'Unabhängig', icon:'stern'}
+    ],
+    steps:[
+      {k:'Ein schüchterner Anwalt', text:'Mohandas Gandhi wird 1869 in Indien geboren und studiert Jura in London. Als junger Anwalt ist er so schüchtern, dass er sich im Gerichtssaal kaum traut zu sprechen.'},
+      {k:'Aus dem Zug geworfen', text:'1893 arbeitet er in Südafrika und wird aus einem Zugabteil der ersten Klasse geworfen, weil er nicht weiß ist. Dieses Unrecht verändert sein Leben. Er entwickelt dort seine Methode des gewaltfreien Widerstands.'},
+      {k:'Zurück in Indien', text:'1915 kehrt er nach Indien zurück, das damals britische Kolonie ist. Er lebt bewusst einfach, trägt selbst gewebte Kleidung und organisiert friedlichen Widerstand gegen die britische Herrschaft.'},
+      {k:'Der Marsch zum Meer', text:'1930 protestiert er gegen die britische Steuer auf Salz. 24 Tage lang marschiert er mit Tausenden Anhängern 390 Kilometer zum Meer, um dort selbst Salz aus Meerwasser zu gewinnen – ein gewaltfreier Gesetzesbruch, der weltweit Aufsehen erregt.'},
+      {k:'Die Unabhängigkeit', text:'1947 wird Indien unabhängig von Großbritannien. Gandhi hat entscheidend dazu beigetragen, auch wenn er die blutige Teilung des Landes in Indien und Pakistan nicht verhindern kann. 1948 wird er ermordet.'}
+    ],
+    boxes:{
+      was:'Das Leben von Mahatma Gandhi (1869–1948) und sein gewaltfreier Kampf für die Unabhängigkeit Indiens.',
+      wie:'Gewaltfreier Widerstand, einfaches Leben als Vorbild und das geduldige Organisieren großer Menschenmengen.',
+      bed:'Gandhi zeigte, dass auch eine Weltmacht wie das britische Weltreich durch Ausdauer und moralischen Druck zum Nachgeben gebracht werden kann – ohne einen einzigen Schuss von seiner Seite.',
+      tipp:'Handle so, wie du es von anderen erwartest. Gandhis einfaches Leben machte seine Worte glaubwürdig.'
+    },
+    merksatz:'Gewaltfreier Widerstand kann stärker sein als Waffen.'
+  },
+  E4:{
+    area:'E', nr:4, title:'Martin Luther King', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1929', label:'Atlanta',    icon:'haus'},
+      {year:'1955', label:'Busboykott', icon:'blitz'},
+      {year:'1963', label:'Ich habe...', icon:'mikrofon'},
+      {year:'1964', label:'Nobelpreis', icon:'medaille'},
+      {year:'1968', label:'Ermordet',   icon:'kreuz'}
+    ],
+    steps:[
+      {k:'Pfarrer und Student', text:'Martin Luther King wird 1929 in Atlanta (USA) geboren, Sohn eines Baptistenpfarrers. Er studiert Theologie und beschäftigt sich intensiv mit Gandhis Idee des gewaltfreien Widerstands.'},
+      {k:'Der Busboykott', text:'1955 wird Rosa Parks verhaftet, weil sie ihren Sitzplatz im Bus nicht für einen weißen Fahrgast räumt. King organisiert daraufhin 381 Tage lang einen Boykott der Busse in Montgomery – Schwarze Bürger laufen oder bilden Fahrgemeinschaften, statt Bus zu fahren.'},
+      {k:'Der Marsch auf Washington', text:'1963 spricht er vor rund 250.000 Menschen in Washington und hält seine berühmte Rede „I Have a Dream“ – ich habe einen Traum von einer Welt ohne Rassentrennung.'},
+      {k:'Jüngster Nobelpreisträger seiner Zeit', text:'1964 erhält er mit 35 Jahren den Friedensnobelpreis, damals der jüngste Preisträger überhaupt. Im selben Jahr wird in den USA ein Gesetz verabschiedet, das Rassentrennung verbietet.'},
+      {k:'Ermordet', text:'1968 wird King in Memphis erschossen. Er wollte dort einen Streik von Müllarbeitern unterstützen. Sein gewaltfreier Einsatz für Gleichberechtigung wirkt bis heute nach.'}
+    ],
+    boxes:{
+      was:'Das Leben von Martin Luther King (1929–1968) und sein gewaltfreier Kampf gegen die Rassentrennung in den USA.',
+      wie:'Große Reden, friedlicher Protest wie der Busboykott und das geduldige Aufbauen einer breiten Bewegung über Jahre.',
+      bed:'King übernahm Gandhis Methode des gewaltfreien Widerstands und passte sie an die Lage in den USA an. Ein Ziel kann auch ohne Gewalt erreicht werden, wenn viele Menschen zusammenhalten.',
+      tipp:'Ein starkes Bild hilft, ein Ziel verständlich zu machen. Kings „Traum“ wurde zum Symbol einer ganzen Bewegung.'
+    },
+    merksatz:'Eine klare Vision, die viele Menschen teilen, kann eine ganze Gesellschaft verändern.'
+  },
+  F1:{
+    area:'F', nr:1, title:'Bewusst üben', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'Schritt 1', label:'Ziel',       icon:'stern'},
+      {year:'Schritt 2', label:'Versuch',    icon:'kart'},
+      {year:'Schritt 3', label:'Rückmeldung', icon:'daten'},
+      {year:'Schritt 4', label:'Korrektur',  icon:'werkzeug'},
+      {year:'Schritt 5', label:'Wiederholen', icon:'stoppuhr'}
+    ],
+    steps:[
+      {k:'Nicht nur machen, sondern üben', text:'Einfaches Wiederholen allein macht nicht automatisch besser. Wer zehn Jahre lang auf dieselbe Art Klavier spielt, wird dabei kaum besser. Entscheidend ist, wie geübt wird – das nennt man bewusstes Üben.'},
+      {k:'Ein klares, enges Ziel', text:'Bewusstes Üben beginnt mit einem engen Ziel, zum Beispiel: eine bestimmte Kurve zwei Zehntelsekunden schneller fahren, statt nur „besser Autofahren“. Schumacher fuhr tausende Runden auf derselben Bahn in Kerpen mit genau solchen kleinen Zielen.'},
+      {k:'Direkt überprüfen', text:'Nach dem Versuch kommt die Rückmeldung: War es schneller, richtiger, besser? Ohne diese Kontrolle merkt man Fehler oft gar nicht. Schumachers Team wertete nach jedem Training die Daten Kurve für Kurve aus.'},
+      {k:'Die Schwachstelle angehen', text:'Aus der Rückmeldung folgt eine gezielte Korrektur: genau an der Stelle üben, die noch nicht passt. Usain Bolt trainierte wegen seiner Skoliose gezielt die Rumpfmuskeln, die ihm fehlten.'},
+      {k:'Von vorn beginnen', text:'Dann beginnt der Kreislauf erneut: Versuch, Rückmeldung, Korrektur – wieder und wieder. Genau das trennt bewusstes Üben von bloßem Zeitabsitzen.'}
+    ],
+    boxes:{
+      was:'Ein Kreislauf aus Ziel, Versuch, Rückmeldung und Korrektur, der aus bloßem Üben echten Fortschritt macht.',
+      wie:'Enges Ziel setzen, Rückmeldung einholen, genau an der Schwachstelle arbeiten, von vorn beginnen.',
+      bed:'Viele Menschen üben jahrelang, ohne wirklich besser zu werden, weil ihnen die Rückmeldung fehlt. Bewusstes Üben braucht oft jemanden, der ehrlich sagt, was noch nicht passt.',
+      tipp:'Setz dir beim Üben ein enges Ziel für die nächsten zehn Minuten, nicht nur ein großes Ziel für das ganze Jahr.'
+    },
+    merksatz:'Nicht die Zeit beim Üben zählt, sondern was man aus jedem Versuch lernt.'
+  },
+  F2:{
+    area:'F', nr:2, title:'Aus Rückschlägen lernen', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'1', label:'Rückschlag', icon:'blitz'},
+      {year:'2', label:'Gefühl',     icon:'herz'},
+      {year:'3', label:'Analyse',    icon:'daten'},
+      {year:'4', label:'Neuer Plan', icon:'papier'},
+      {year:'5', label:'Weiter',     icon:'pokal'}
+    ],
+    steps:[
+      {k:'Rückschläge gehören dazu', text:'Niemand aus dieser App hatte eine Laufbahn ohne Rückschläge. Edison testete tausende Materialien, bevor die Glühbirne hielt. Nowitzki verlor zwei bittere Finals, bevor er 2011 Meister wurde.'},
+      {k:'Enttäuschung zulassen', text:'Nach einem Rückschlag ist Enttäuschung normal und wichtig. Wer sie unterdrückt, verarbeitet den Rückschlag oft schlechter. Entscheidend ist nur, wie lange man darin verharrt.'},
+      {k:'Genau hinschauen', text:'Statt nur zu grübeln, hilft eine nüchterne Frage: Was genau ist schiefgelaufen? Karikó bekam über Jahre Absagen für ihre Forschung – doch sie prüfte jedes Mal, ob ihre Idee trotzdem richtig war.'},
+      {k:'Den Plan ändern, nicht das Ziel', text:'Aus der Analyse entsteht ein angepasster Plan. Messi kehrte nach seinem Rücktritt aus der Nationalmannschaft 2016 wenige Wochen später zurück – mit demselben Ziel, aber neuer Gelassenheit.'},
+      {k:'Der nächste Versuch', text:'Am Ende steht der nächste Versuch, informiert durch den Rückschlag davor. So wurde aus Schumachers Ausfall in seinem ersten Rennen 1991 ein Jahr später sein erster Sieg an derselben Strecke.'}
+    ],
+    boxes:{
+      was:'Wie erfolgreiche Menschen mit Niederlagen und Fehlern umgehen, statt sich von ihnen aufhalten zu lassen.',
+      wie:'Enttäuschung zulassen, die Ursache genau analysieren, den Plan anpassen und weitermachen.',
+      bed:'Ein Rückschlag fühlt sich wie ein Ende an. Für die Menschen in dieser App war er fast immer nur eine Station auf dem Weg.',
+      tipp:'Schreib nach einem Rückschlag zwei Sätze auf: Was ist passiert? Was mache ich beim nächsten Mal anders?'
+    },
+    merksatz:'Ein Rückschlag ist eine Information, keine Entscheidung über deinen Wert.'
+  },
+  F3:{
+    area:'F', nr:3, title:'Ziele in Etappen', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'Großes Ziel', label:'Traum',   icon:'stern'},
+      {year:'Etappe 1',    label:'Nah',     icon:'flagge'},
+      {year:'Etappe 2',    label:'Mittel',  icon:'flagge'},
+      {year:'Etappe 3',    label:'Weiter',  icon:'flagge'},
+      {year:'Ziel',        label:'Erreicht', icon:'pokal'}
+    ],
+    steps:[
+      {k:'Ein großes Ziel überfordert', text:'„Weltmeister werden“ oder „ein Unternehmen aufbauen“ klingt gewaltig und kann lähmen. Erfolgreiche Menschen zerlegen ein großes Ziel deshalb in kleinere Etappen.'},
+      {k:'Die nächste Etappe wählen', text:'Henry Ford wollte nicht sofort ein Auto für alle bauen. Zuerst musste überhaupt ein funktionierendes Auto entstehen, dann eine Firma, die nicht pleitegeht – erst beim dritten Anlauf gelang das.'},
+      {k:'Zwischenziele feiern', text:'Bertha Benz plante nicht gleich eine Weltreise. Ihr Ziel war die eine Fahrt nach Pforzheim – überschaubar genug, um sie wirklich zu wagen.'},
+      {k:'Rückschläge einplanen', text:'Zwischen den Etappen liegen oft Umwege. Steve Jobs musste erst Apple verlassen und bei NeXT und Pixar neue Erfahrungen sammeln, bevor er mit dem iPhone sein größtes Ziel erreichte.'},
+      {k:'Das große Ziel im Blick behalten', text:'Jede Etappe bringt dem großen Ziel näher, auch wenn der direkte Zusammenhang nicht immer sofort sichtbar ist. Wichtig ist, die Richtung nicht zu verlieren.'}
+    ],
+    boxes:{
+      was:'Warum große Ziele leichter zu erreichen sind, wenn man sie in kleine Etappen zerlegt.',
+      wie:'Das große Ziel benennen, die nächste machbare Etappe wählen, sie erreichen, die nächste wählen.',
+      bed:'Ein Etappenziel lässt sich diese Woche angehen, ein Lebensziel oft nicht. Etappen machen aus einem fernen Traum eine Liste von Dingen, die man heute tun kann.',
+      tipp:'Frag dich bei einem großen Ziel: Was ist der kleinste Schritt, den ich diese Woche schaffen kann?'
+    },
+    merksatz:'Ein großes Ziel wird erreichbar, sobald man es in kleine Etappen teilt.'
+  },
+  F4:{
+    area:'F', nr:4, title:'Das Team dahinter', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'Allein', label:'Grenze',   icon:'waage'},
+      {year:'+1',     label:'Mentor',   icon:'team'},
+      {year:'+Team',  label:'Experten', icon:'werkzeug'},
+      {year:'Vertrauen', label:'Rollen', icon:'herz'},
+      {year:'Erfolg', label:'Gemeinsam', icon:'pokal'}
+    ],
+    steps:[
+      {k:'Niemand schafft es allein', text:'Hinter jedem Namen in dieser App steht eine Gruppe von Menschen, die selten im Rampenlicht stehen: Trainer, Mechaniker, Geldgeber, Familie.'},
+      {k:'Ein Mentor zeigt den Weg', text:'Dirk Nowitzki hatte mit Holger Geschwindner einen Mentor, der ihn jahrelang persönlich förderte. Ohne ihn wäre sein Wurf vermutlich nie so präzise geworden.'},
+      {k:'Experten für jeden Bereich', text:'Schumacher holte sich bei Ferrari gezielt Ross Brawn für die Technik und Jean Todt als Teamchef. Keiner von beiden stand im Rennauto – ohne sie gab es die Titel trotzdem nicht.'},
+      {k:'Rollen klar verteilen', text:'Ein gutes Team funktioniert, wenn jeder weiß, was er beiträgt, und den anderen vertraut. Schumacher kannte die Mechaniker bei Ferrari beim Namen, nicht nur als Werkzeug zum Erfolg.'},
+      {k:'Der Erfolg gehört allen', text:'Wenn ein Ziel erreicht ist, war es fast immer eine Gruppenleistung. Marie Curie forschte mit Pierre gemeinsam, Katalin Karikó brauchte Drew Weissman für ihren Durchbruch.'}
+    ],
+    boxes:{
+      was:'Warum hinter jedem Erfolg eine Gruppe von Menschen steht, auch wenn nur ein Name berühmt wird.',
+      wie:'Einen Mentor suchen, Experten für die eigenen Schwächen ins Team holen und ihnen vertrauen.',
+      bed:'Wer glaubt, Erfolg allein schaffen zu müssen, verschenkt Hilfe, die ihn schneller ans Ziel bringen könnte.',
+      tipp:'Überlege, wer dir in deinem Ziel schon hilft – und wem du dafür einmal ausdrücklich dankst.'
+    },
+    merksatz:'Ein großer Erfolg hat fast immer mehr als einen Namen verdient.'
+  },
+  F5:{
+    area:'F', nr:5, title:'Gewohnheiten', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'Klein', label:'Winzig',    icon:'reifen'},
+      {year:'Täglich', label:'Wiederholung', icon:'stoppuhr'},
+      {year:'Automatisch', label:'Gewohnheit', icon:'herz'},
+      {year:'Lange', label:'Jahre',     icon:'kreuz'},
+      {year:'Ergebnis', label:'Großer Effekt', icon:'daten'}
+    ],
+    steps:[
+      {k:'Klein anfangen', text:'Fitnesstraining, Lesen, genaue Datenauswertung – keine dieser Gewohnheiten wirkt am ersten Tag beeindruckend. Entscheidend ist, dass sie überhaupt beginnt, auch im Kleinen.'},
+      {k:'Täglich statt selten', text:'Usain Bolt stärkte seinen Rumpf nicht einmal im Monat, sondern regelmäßig, Woche für Woche. Oprah Winfrey las als Jugendliche jede einzelne Woche ein Buch, über Jahre hinweg.'},
+      {k:'Vom Vorsatz zur Gewohnheit', text:'Nach einiger Zeit braucht eine Gewohnheit keine Willenskraft mehr – sie läuft fast von selbst. Genau das macht sie stärker als ein einmaliger guter Vorsatz.'},
+      {k:'Zeit wirkt mit', text:'Eine Gewohnheit zeigt ihre Wirkung oft erst nach Jahren. Schumachers tausende Trainingsrunden in Kerpen zahlten sich erst viele Jahre später bei seinem ersten Formel-1-Sieg aus.'},
+      {k:'Kleine Schritte, große Wirkung', text:'Am Ende steht ein Ergebnis, das viel größer wirkt als die Summe der einzelnen, unscheinbaren Schritte, die dorthin geführt haben.'}
+    ],
+    boxes:{
+      was:'Warum kleine, oft wiederholte Gewohnheiten über lange Zeit mehr bewirken als einzelne große Anstrengungen.',
+      wie:'Klein beginnen, regelmäßig wiederholen, der Gewohnheit Zeit geben, bis sie automatisch läuft.',
+      bed:'Eine Gewohnheit wirkt an einem einzelnen Tag fast unsichtbar. Über Jahre summiert sie sich zu einem großen Unterschied.',
+      tipp:'Wähle eine winzige Gewohnheit, die du wirklich jeden Tag schaffst – lieber klein und regelmäßig als groß und selten.'
+    },
+    merksatz:'Kleine, regelmäßige Schritte summieren sich über Jahre zu großen Ergebnissen.'
+  },
+  F6:{
+    area:'F', nr:6, title:'Lernen wie Zinseszins', type:'zeitstrahl', bild:null,
+    events:[
+      {year:'Jahr 1', label:'Grundlage', icon:'buch'},
+      {year:'Jahr 2', label:'+ Wissen',  icon:'daten'},
+      {year:'Jahr 5', label:'Verbindung', icon:'dna'},
+      {year:'Jahr 10', label:'Beschleunigung', icon:'blitz'},
+      {year:'Jahr 20', label:'Großer Vorsprung', icon:'stern'}
+    ],
+    steps:[
+      {k:'Zinseszins beim Geld', text:'Legt man Geld an, bekommt man Zinsen. Lässt man diese Zinsen liegen, bekommt man im nächsten Jahr Zinsen auf die Zinsen. Mit der Zeit wächst das Ergebnis immer schneller – das nennt man Zinseszins.'},
+      {k:'Wissen baut auf Wissen auf', text:'Beim Lernen funktioniert es ähnlich. Wer eine Grundlage versteht, lernt das nächste Thema darauf schneller – das neue Wissen „verzinst“ sich mit dem alten.'},
+      {k:'Verbindungen entstehen', text:'Je mehr man weiß, desto mehr Verbindungen kann man zwischen Dingen erkennen. Einstein verband in seinem Kopf Vorstellungen aus Physik und Mathematik, die vorher niemand zusammengebracht hatte.'},
+      {k:'Lernen wird schneller', text:'Mit wachsender Grundlage wird neues Lernen leichter und schneller – genau wie wachsendes Vermögen schneller weiterwächst. Deshalb wirken erfahrene Menschen oft, als würden sie mühelos Neues verstehen.'},
+      {k:'Der Vorsprung über Zeit', text:'Nach vielen Jahren beständigen Lernens ist der Abstand zu jemandem, der erst spät angefangen hat, riesig – genau wie bei langfristig angelegtem Geld. Früh anfangen lohnt sich doppelt.'}
+    ],
+    boxes:{
+      was:'Warum beständiges Lernen über viele Jahre einen immer größeren Vorsprung bringt – ähnlich wie Zinseszins beim Geld.',
+      wie:'Eine Grundlage schaffen, regelmäßig neues Wissen anfügen und die Verbindungen zwischen den Themen suchen.',
+      bed:'Die ersten Lernjahre wirken oft langsam und wenig beeindruckend. Der große Unterschied zeigt sich erst nach vielen Jahren – wie beim Geld, das lange angelegt bleibt.',
+      tipp:'Fang so früh wie möglich mit einem Thema an, das dich interessiert. Der Vorsprung durch frühen Beginn lässt sich später kaum aufholen.'
+    },
+    merksatz:'Wer früh und regelmäßig lernt, baut sich einen Vorsprung auf, der mit der Zeit immer größer wird.'
+  }
+};
+
+const QUIZ = [
+  {l:'A1', q:'In welchem Ort wuchs Michael Schumacher auf?', o:['Kerpen','Hockenheim','Stuttgart','Maranello'], a:0, e:'Er wurde 1969 in Hürth geboren und wuchs im Nachbarort Kerpen auf, wo sein Vater die Kartbahn betreute.'},
+  {l:'A1', q:'Wie alt war Schumacher, als er sein erstes Kart mit Motor bekam?', o:['4 Jahre','8 Jahre','12 Jahre','16 Jahre'], a:0, e:'Mit vier Jahren baute ihm sein Vater einen kleinen Motor in sein Tretkart.'},
+  {l:'A1', q:'Rechenaufgabe: Geboren 1969, Formel-3-Meister 1990. Wie alt war er beim Titel?', o:['19','20','21','23'], a:2, e:'1990 − 1969 = 21. Er war 21 Jahre alt.'},
+  {l:'A1', q:'Warum fuhr er als Jugendlicher oft gebrauchte Reifen?', o:['Sie waren schneller','Die Familie hatte wenig Geld','Neue Reifen waren verboten','Sein Team wollte es so'], a:1, e:'Die Familie hatte wenig Geld. Er fuhr oft mit Reifen, die andere weggeworfen hatten.'},
+  {l:'A1', q:'Was ist hier zu sehen?', pic:'kart', o:['Ein Kart','Ein Formel-1-Auto','Ein Fahrrad','Ein Pokal'], a:0, e:'Ein Kart: kleines Fahrzeug ohne Karosserie, mit dem Schumacher seine Laufbahn begann.'},
+  {l:'A1', q:'In welcher Klasse wurde er 1990 Deutscher Meister?', o:['Formel 1','Formel 3','Rallye','Tourenwagen'], a:1, e:'1990 wurde er Deutscher Formel-3-Meister. Danach kam er ins Nachwuchsprogramm von Mercedes.'},
+  {l:'A2', q:'Auf welcher Strecke fuhr Schumacher 1991 sein erstes Formel-1-Rennen?', o:['Spa in Belgien','Monaco','Hockenheim','Monza'], a:0, e:'Sein Debüt war 1991 in Spa für das Team Jordan.'},
+  {l:'A2', q:'Von welchem Startplatz aus ging er in sein erstes Formel-1-Rennen?', o:['1','7','15','22'], a:1, e:'Er fuhr im Qualifying auf Platz 7 – als Neuling auf einer Strecke, die er kaum kannte.'},
+  {l:'A2', q:'Wo gewann er 1992 sein erstes Formel-1-Rennen?', o:['Monza','Spa','Silverstone','Suzuka'], a:1, e:'Ausgerechnet in Spa, genau ein Jahr nach seinem Debüt.'},
+  {l:'A3', q:'Mit welchem Team wurde Schumacher 1994 und 1995 Weltmeister?', o:['Ferrari','McLaren','Benetton','Mercedes'], a:2, e:'Seine ersten beiden Titel holte er mit Benetton.'},
+  {l:'A3', q:'Mit wie vielen Punkten Vorsprung gewann er 1994 den Titel?', o:['1 Punkt','5 Punkte','10 Punkte','20 Punkte'], a:0, e:'92 zu 91 Punkte gegen Damon Hill – nach einer umstrittenen Kollision in Adelaide.'},
+  {l:'A4', q:'Was war Ross Brawns Aufgabe bei Ferrari?', o:['Teamchef','Technikchef','Zweiter Fahrer','Reifenlieferant'], a:1, e:'Ross Brawn war Technikchef. Teamchef war Jean Todt, das Auto konstruierte Rory Byrne.'},
+  {l:'A4', q:'Rechenaufgabe: Ferrari gewann 1979 einen Fahrer-Titel, den nächsten im Jahr 2000. Wie viele Jahre lagen dazwischen?', o:['19','20','21','25'], a:2, e:'2000 − 1979 = 21 Jahre.'},
+  {l:'A4', q:'Was geschah 1997 im letzten Rennen in Jerez?', o:['Er gewann den Titel','Er fuhr Villeneuve absichtlich ins Auto','Er stellte einen Rundenrekord auf','Er fuhr nicht mit'], a:1, e:'Er wurde dafür aus der Wertung der ganzen Saison gestrichen.'},
+  {l:'A5', q:'Wie oft wurde Michael Schumacher Formel-1-Weltmeister?', o:['5-mal','6-mal','7-mal','8-mal'], a:2, e:'Sieben Titel: 1994, 1995 und 2000 bis 2004.'},
+  {l:'A5', q:'Rechenaufgabe: 91 Siege in 306 Rennen. Etwa wie viel Prozent der Rennen hat er gewonnen?', o:['etwa 15 %','etwa 30 %','etwa 45 %','etwa 60 %'], a:1, e:'91 ÷ 306 ≈ 0,297 – also knapp 30 %. Fast jedes dritte Rennen.'},
+  {l:'A5', q:'Wessen Rekord von fünf Titeln überholte Schumacher 2003?', o:['Ayrton Senna','Alain Prost','Juan Manuel Fangio','Niki Lauda'], a:2, e:'Juan Manuel Fangio hielt seit den 1950er-Jahren den Rekord von fünf Titeln.'},
+  {l:'A6', q:'Was tat Schumacher nach dem Fahren mit den Ingenieuren?', o:['Er ging sofort nach Hause','Er ging die Daten Kurve für Kurve durch','Er gab nur Interviews','Er wechselte die Reifen selbst'], a:1, e:'Er wollte genau verstehen, wo noch Zeit zu holen war.'},
+  {l:'A6', q:'Was ist hier zu sehen?', pic:'pokal', o:['Ein Pokal','Ein Helm','Eine Zielflagge','Eine Stoppuhr'], a:0, e:'Ein Pokal – das Symbol für einen Sieg.'},
+  {l:'B1', q:'Warum begann Cassius Clay (später Muhammad Ali) mit dem Boxen?', o:['Sein Vater war Boxer','Sein Fahrrad wurde gestohlen','Er sah einen Film','In der Schule war es Pflicht'], a:1, e:'Ein Polizist, der nebenbei Boxer trainierte, riet ihm nach dem Diebstahl, erst einmal boxen zu lernen.'},
+  {l:'B1', q:'Warum durfte Ali ab 1967 über drei Jahre nicht boxen?', o:['Wegen einer Verletzung','Er weigerte sich, in den Vietnamkrieg zu gehen','Er hatte Doping genommen','Er wollte eine Pause'], a:1, e:'Er verweigerte den Kriegsdienst und verlor dafür seinen Titel. 1971 bekam er vor dem obersten Gericht recht.'},
+  {l:'B1', q:'Was ist hier zu sehen?', pic:'handschuh', o:['Ein Boxhandschuh','Ein Helm','Ein Pokal','Ein Ball'], a:0, e:'Ein Boxhandschuh – Alis Werkzeug.'},
+  {l:'B2', q:'Wer trainierte Serena Williams und ihre Schwester Venus als Kinder?', o:['Ein berühmter Tennisclub','Ihr Vater Richard','Ihre Schule','Ein Trainer aus Europa'], a:1, e:'Ihr Vater Richard trainierte beide auf öffentlichen Plätzen in Compton – nach einem selbst geschriebenen Plan.'},
+  {l:'B2', q:'Was ist der „Serena-Slam“?', o:['Ein Aufschlag','Vier Grand-Slam-Titel in Folge','Ein Doppel mit Venus','Ein Tennisschläger'], a:1, e:'2002/2003 gewann sie alle vier großen Turniere hintereinander.'},
+  {l:'B2', q:'Rechenaufgabe: Erster Grand-Slam-Titel 1999, 23. Titel 2017. Wie viele Jahre liegen dazwischen?', o:['15','17','18','20'], a:2, e:'2017 − 1999 = 18 Jahre.'},
+  {l:'B3', q:'In welcher Zeit lief Usain Bolt 2009 den 100-Meter-Weltrekord?', o:['9,58 s','9,69 s','9,81 s','10,02 s'], a:0, e:'9,58 Sekunden bei der WM 2009 in Berlin – der Rekord steht bis heute.'},
+  {l:'B3', q:'Rechenaufgabe: 100 m in 9,58 s. Wie schnell ist das im Durchschnitt (100 ÷ 9,58 · 3,6)?', o:['etwa 28 km/h','etwa 38 km/h','etwa 48 km/h','etwa 58 km/h'], a:1, e:'100 ÷ 9,58 ≈ 10,44 m/s. Mal 3,6 ergibt etwa 37,6 km/h – im Durchschnitt, in der Spitze war er noch schneller.'},
+  {l:'B3', q:'Welche körperliche Schwäche hatte Bolt?', o:['Asthma','Eine verbogene Wirbelsäule (Skoliose)','Schwache Augen','Plattfüße'], a:1, e:'Er hat eine Skoliose und stärkte deshalb gezielt seine Rumpfmuskeln.'},
+  {l:'B4', q:'Für welches NBA-Team spielte Dirk Nowitzki seine ganze Laufbahn?', o:['Los Angeles Lakers','Chicago Bulls','Dallas Mavericks','Miami Heat'], a:2, e:'21 Jahre lang, von 1998 bis 2019, nur für die Dallas Mavericks.'},
+  {l:'B4', q:'Wer war Holger Geschwindner für Nowitzki?', o:['Sein Vater','Sein Mentor und Trainer','Sein Mitspieler','Sein Arzt'], a:1, e:'Geschwindner entdeckte ihn mit 15 und trainierte ihn jahrelang persönlich.'},
+  {l:'B4', q:'Was ist hier zu sehen?', pic:'korb', o:['Ein Basketballkorb','Eine Zielflagge','Eine Waage','Ein Fußballtor'], a:0, e:'Ein Basketballkorb mit Brett und Netz.'},
+  {l:'B5', q:'Worauf wurde Messis erste Zusage vom FC Barcelona geschrieben?', o:['Auf einen Fußball','Auf eine Papierserviette','Auf ein Trikot','Auf einen Bierdeckel'], a:1, e:'Der Sportdirektor schrieb sie im Jahr 2000 spontan auf eine Serviette.'},
+  {l:'B5', q:'Rechenaufgabe: Serviette im Jahr 2000, Weltmeister 2022. Wie viele Jahre vergingen?', o:['18','20','22','24'], a:2, e:'2022 − 2000 = 22 Jahre.'},
+  {l:'B5', q:'Wie oft gewann Messi den Ballon d’Or?', o:['5-mal','6-mal','7-mal','8-mal'], a:3, e:'Achtmal – so oft wie kein anderer Spieler.'},
+  {l:'C1', q:'Welche zwei Elemente entdeckte Marie Curie mit ihrem Mann Pierre?', o:['Sauerstoff und Stickstoff','Polonium und Radium','Uran und Gold','Helium und Neon'], a:1, e:'1898 entdeckten sie Polonium (benannt nach Polen) und Radium.'},
+  {l:'C1', q:'Was ist an Marie Curies Nobelpreisen einzigartig?', o:['Sie bekam sie als Kind','Sie bekam sie in zwei verschiedenen Naturwissenschaften','Sie lehnte beide ab','Sie bekam sie am selben Tag'], a:1, e:'Physik 1903 und Chemie 1911 – das hat bis heute niemand sonst geschafft.'},
+  {l:'C1', q:'Rechenaufgabe: Erster Nobelpreis 1903, zweiter 1911. Wie viele Jahre liegen dazwischen?', o:['6','8','10','12'], a:1, e:'1911 − 1903 = 8 Jahre.'},
+  {l:'C2', q:'Wo arbeitete Einstein, als er 1905 seine wichtigsten Arbeiten schrieb?', o:['An einer Universität','Im Patentamt in Bern','In einer Fabrik','In einer Schule'], a:1, e:'Er prüfte Erfindungen im Patentamt und forschte in seiner freien Zeit.'},
+  {l:'C2', q:'Stimmt es, dass Einstein in Mathe schlecht war?', o:['Ja, er fiel in Mathe durch','Nein, das ist ein Gerücht','Ja, bis zum Studium','Er hatte nie Mathe'], a:1, e:'Ein Gerücht: In Mathe und Physik war er sehr gut. Bei der Aufnahmeprüfung scheiterte er an anderen Fächern.'},
+  {l:'C2', q:'Was ist hier zu sehen?', pic:'formel', o:['Einsteins berühmte Formel','Eine Telefonnummer','Ein Autokennzeichen','Eine Uhrzeit'], a:0, e:'E = mc²: Energie ist gleich Masse mal Lichtgeschwindigkeit zum Quadrat.'},
+  {l:'C3', q:'Wohin fuhr Bertha Benz 1888 mit ihren Söhnen?', o:['Von Stuttgart nach München','Von Mannheim nach Pforzheim','Von Berlin nach Hamburg','Von Köln nach Bonn'], a:1, e:'Rund 106 Kilometer von Mannheim nach Pforzheim – die erste Fernfahrt mit einem Auto.'},
+  {l:'C3', q:'Wo „tankte“ Bertha Benz unterwegs?', o:['An einer Tankstelle','In einer Apotheke','Beim Bäcker','Bei einem Bauern'], a:1, e:'In der Stadt-Apotheke Wiesloch kaufte sie Waschbenzin.'},
+  {l:'C3', q:'Rechenaufgabe: 106 km bei etwa 16 km/h ohne Pause. Wie lange dauert das ungefähr?', o:['etwa 3 Stunden','etwa 5 Stunden','etwa 7 Stunden','etwa 10 Stunden'], a:2, e:'106 ÷ 16 ≈ 6,6 Stunden, also etwa 7 Stunden – ohne die Pausen für Pannen und Tanken.'},
+  {l:'C4', q:'Warum ist Edisons Labor in Menlo Park besonders?', o:['Es war unter Wasser','Dort arbeitete ein ganzes Team gemeinsam an Erfindungen','Es war das erste Kino','Er wohnte dort allein'], a:1, e:'Es war eines der ersten Forschungslabore mit vielen Mitarbeitern.'},
+  {l:'C4', q:'Was lernte Edison aus seinem ersten Patent?', o:['Nur Dinge zu erfinden, die Menschen brauchen','Nie wieder zu erfinden','Nur allein zu arbeiten','Patente sind unwichtig'], a:0, e:'Sein Stimmenzähler wollte niemand – danach achtete er darauf, was gebraucht wird.'},
+  {l:'C4', q:'Was ist hier zu sehen?', pic:'birne', o:['Eine Glühbirne','Ein Tropfen','Ein Ballon','Eine Medaille'], a:0, e:'Eine Glühbirne – Edison machte sie alltagstauglich.'},
+  {l:'C5', q:'Wo versteckte Katalin Karikó ihr Geld bei der Auswanderung?', o:['Im Schuh','Im Teddybären ihrer Tochter','Im Koffer','In einem Buch'], a:1, e:'Sie nähte das Ersparte in den Teddybären ihrer Tochter ein.'},
+  {l:'C5', q:'Wofür wurde Karikós Forschung 2020 besonders wichtig?', o:['Für Elektroautos','Für mRNA-Impfstoffe gegen Corona','Für Solarzellen','Für Raumfahrt'], a:1, e:'Ihre Methode machte die schnelle Entwicklung der mRNA-Impfstoffe möglich.'},
+  {l:'C5', q:'Rechenaufgabe: Durchbruch 2005, Nobelpreis 2023. Wie viele Jahre später kam der Preis?', o:['8','13','18','23'], a:2, e:'2023 − 2005 = 18 Jahre.'},
+  {l:'D1', q:'Welche Erfindung in der Fertigung machte Henry Fords Autos so günstig?', o:['Der Roboter','Das bewegliche Fließband','Der Computer','Die Dampfmaschine'], a:1, e:'1913 führte er das bewegliche Fließband ein – das Auto kam zu den Arbeitern.'},
+  {l:'D1', q:'Rechenaufgabe: Statt gut 12 Stunden nur noch 1,5 Stunden. Etwa wie viel Mal schneller ist das?', o:['etwa 2-mal','etwa 4-mal','etwa 8-mal','etwa 20-mal'], a:2, e:'12 ÷ 1,5 = 8. Die Montage ging etwa achtmal schneller.'},
+  {l:'D1', q:'Bei welchem Versuch klappte Fords Autofirma?', o:['Beim ersten','Beim zweiten','Beim dritten','Beim zehnten'], a:2, e:'Zwei Firmen scheiterten, die dritte – die Ford Motor Company von 1903 – wurde ein Erfolg.'},
+  {l:'D2', q:'Wo lernte Coco Chanel nähen?', o:['In einer Modeschule','In einem Waisenhaus','Bei ihrer Mutter','In einer Fabrik'], a:1, e:'Im Waisenhaus in einem Kloster, in das ihr Vater sie gegeben hatte.'},
+  {l:'D2', q:'Rechenaufgabe: Geboren 1883, Comeback 1954. Wie alt war sie?', o:['61','67','71','75'], a:2, e:'1954 − 1883 = 71 Jahre.'},
+  {l:'D2', q:'Was ist hier zu sehen?', pic:'flakon', o:['Ein Parfüm-Flakon','Eine Glühbirne','Ein Tropfen','Ein Pokal'], a:0, e:'Ein Parfüm-Flakon – wie bei Chanel No. 5 von 1921.'},
+  {l:'D3', q:'Wo wurde Apple 1976 gegründet?', o:['In einem Hochhaus','In der Garage seiner Eltern','In der Uni','In einem Café'], a:1, e:'Steve Jobs und Steve Wozniak fingen in der Garage der Eltern von Jobs an.'},
+  {l:'D3', q:'Rechenaufgabe: 1985 musste Jobs gehen, 1997 kam er zurück. Wie lange war er weg?', o:['8 Jahre','10 Jahre','12 Jahre','15 Jahre'], a:2, e:'1997 − 1985 = 12 Jahre.'},
+  {l:'D3', q:'Welches Trickfilmstudio gehörte Steve Jobs?', o:['Disney','Pixar','DreamWorks','Warner'], a:1, e:'Pixar brachte 1995 „Toy Story“ heraus, den ersten komplett am Computer erstellten Kinofilm.'},
+  {l:'D4', q:'Was verlangte Oprah Winfreys Vater jede Woche von ihr?', o:['Ein Lied singen','Ein Buch lesen und zusammenfassen','Sport treiben','Im Garten helfen'], a:1, e:'Ein Buch pro Woche mit Zusammenfassung – danach wurde sie in der Schule viel besser.'},
+  {l:'D4', q:'Woher kommt der Firmenname „Harpo“?', o:['Von einer Stadt','Ihr Vorname rückwärts','Von ihrem Hund','Von einem Film'], a:1, e:'Oprah rückwärts gelesen ergibt Harpo.'},
+  {l:'D4', q:'Rechenaufgabe: Die Show lief von 1986 bis 2011. Wie viele Jahre?', o:['20','22','25','30'], a:2, e:'2011 − 1986 = 25 Jahre.'},
+  {l:'E1', q:'Wie viele Jahre saß Nelson Mandela im Gefängnis?', o:['17 Jahre','22 Jahre','27 Jahre','32 Jahre'], a:2, e:'27 Jahre, die meiste Zeit auf der Gefängnisinsel Robben Island.'},
+  {l:'E1', q:'Was forderte Mandela nach seiner Freilassung 1990?', o:['Rache an den Weißen','Versöhnung zwischen Schwarzen und Weißen','Ein neues Gefängnis','Den Rücktritt aller Politiker'], a:1, e:'Statt Rache zu fordern, setzte er sich für Versöhnung ein.'},
+  {l:'E1', q:'Rechenaufgabe: Verurteilt 1964, freigelassen 1990. Wie viele Jahre?', o:['22','24','26','26,5 bzw. 27'], a:3, e:'1990 − 1964 = 26, je nach Monat wird meist von 27 Jahren Haft gesprochen.'},
+  {l:'E2', q:'Wofür setzt sich Malala Yousafzai ein?', o:['Für Umweltschutz','Für das Recht von Mädchen auf Bildung','Für den Sport','Für die Musik'], a:1, e:'Sie kämpft dafür, dass Mädchen überall zur Schule gehen dürfen.'},
+  {l:'E2', q:'In welchem Alter erhielt Malala den Friedensnobelpreis?', o:['14 Jahre','17 Jahre','20 Jahre','25 Jahre'], a:1, e:'Mit 17 Jahren – als bis heute jüngste Person überhaupt.'},
+  {l:'E2', q:'Wie begann Malalas öffentliches Engagement?', o:['Mit einer Rede im Fernsehen','Mit einem Blog für die BBC','Mit einem Buch','Mit einer Partei'], a:1, e:'Mit elf Jahren schrieb sie unter falschem Namen einen Blog über das Leben unter den Taliban.'},
+  {l:'E3', q:'Was protestierte Gandhi beim Salzmarsch 1930?', o:['Gegen eine Steuer auf Salz','Gegen eine Steuer auf Brot','Gegen eine Wahl','Gegen einen Krieg'], a:0, e:'Er marschierte 390 Kilometer zum Meer, um selbst Salz zu gewinnen und die britische Salzsteuer zu umgehen.'},
+  {l:'E3', q:'Welches Ereignis in Südafrika veränderte Gandhis Leben?', o:['Er gewann einen Prozess','Er wurde aus einem Zugabteil geworfen','Er traf den König','Er eröffnete eine Kanzlei'], a:1, e:'1893 wurde er aus einem Abteil der ersten Klasse geworfen, weil er nicht weiß war.'},
+  {l:'E3', q:'Rechenaufgabe: 24 Tage für 390 Kilometer. Wie viele Kilometer im Schnitt pro Tag?', o:['etwa 10 km','etwa 16 km','etwa 25 km','etwa 40 km'], a:1, e:'390 ÷ 24 ≈ 16,25 Kilometer pro Tag.'},
+  {l:'E4', q:'Wie hieß Martin Luther Kings berühmte Rede von 1963?', o:['„I Have a Dream“','„We Shall Overcome“','„Yes We Can“','„Free at Last“'], a:0, e:'„I Have a Dream“ – ich habe einen Traum – hielt er vor rund 250.000 Menschen in Washington.'},
+  {l:'E4', q:'Was löste den Busboykott von Montgomery 1955 aus?', o:['Die Verhaftung von Rosa Parks','Ein neues Gesetz','Ein Streik der Busfahrer','Ein Unfall'], a:0, e:'Rosa Parks wurde verhaftet, weil sie ihren Sitzplatz nicht für einen weißen Fahrgast räumte.'},
+  {l:'E4', q:'Was ist hier zu sehen?', pic:'mikrofon', o:['Ein Mikrofon','Eine Glühbirne','Ein Buch','Eine Waage'], a:0, e:'Ein Mikrofon – King hielt seine berühmten Reden vor großen Menschenmengen.'},
+  {l:'F1', q:'Was ist bewusstes Üben?', o:['So oft wie möglich üben, egal wie','Ein Kreislauf aus Ziel, Versuch, Rückmeldung und Korrektur','Nur am Wochenende üben','Üben ohne Pausen'], a:1, e:'Entscheidend ist nicht die Zeit, sondern dieser Kreislauf mit gezielter Rückmeldung.'},
+  {l:'F1', q:'Warum reicht einfaches Wiederholen allein oft nicht aus?', o:['Es dauert zu lange','Ohne Rückmeldung merkt man Fehler oft nicht','Es ist verboten','Es kostet zu viel Geld'], a:1, e:'Ohne ehrliche Rückmeldung bleibt man oft bei denselben Fehlern.'},
+  {l:'F2', q:'Was sollte man nach einem Rückschlag als Erstes zulassen?', o:['Nichts, sofort weitermachen','Die Enttäuschung, aber nicht zu lange','Sofort aufgeben','Die Schuld bei anderen suchen'], a:1, e:'Enttäuschung ist normal. Wichtig ist, nicht zu lange darin zu verharren.'},
+  {l:'F2', q:'Was ändert man nach einem Rückschlag meist – das Ziel oder den Plan?', o:['Das Ziel','Den Plan','Beides nie','Man ändert gar nichts'], a:1, e:'Das Ziel bleibt meist gleich, der Weg dorthin wird angepasst.'},
+  {l:'F3', q:'Warum hilft es, ein großes Ziel in Etappen zu teilen?', o:['Es wird dadurch kleiner wirkende, machbare Schritte geben','Es dauert dann länger','Es macht das Ziel unwichtig','Etappen sind nur für den Sport gedacht'], a:0, e:'Etappen lassen sich diese Woche angehen – ein fernes Lebensziel oft nicht.'},
+  {l:'F3', q:'Was ist hier zu sehen?', pic:'flagge', o:['Eine Etappen-Markierung','Ein Land','Ein Verbot','Ein Preis'], a:0, e:'Eine Flagge markiert hier eine Zwischenetappe auf dem Weg zum Ziel.'},
+  {l:'F4', q:'Welche Rolle hatte Holger Geschwindner für Dirk Nowitzki?', o:['Gegner','Mentor','Zuschauer','Reporter'], a:1, e:'Er war sein Mentor und trainierte ihn jahrelang persönlich.'},
+  {l:'F4', q:'Warum braucht Erfolg fast immer ein Team?', o:['Weil ein Mensch allein nicht alle nötigen Fähigkeiten hat','Weil Gesetze es vorschreiben','Weil es billiger ist','Weil man sonst langweilig wird'], a:0, e:'Niemand kann alle nötigen Fähigkeiten allein mitbringen – ein Team ergänzt die eigenen Schwächen.'},
+  {l:'F5', q:'Warum sollte eine neue Gewohnheit klein beginnen?', o:['Damit sie leichter durchzuhalten ist','Weil kleine Dinge wichtiger sind','Damit niemand sie bemerkt','Das spielt keine Rolle'], a:0, e:'Kleine Gewohnheiten sind leichter jeden Tag zu schaffen als große Vorsätze.'},
+  {l:'F5', q:'Wann zeigt eine Gewohnheit oft ihre größte Wirkung?', o:['Sofort am ersten Tag','Nach einer Woche','Erst nach langer Zeit','Nie'], a:2, e:'Die Wirkung summiert sich erst über Monate und Jahre zu etwas Großem.'},
+  {l:'F6', q:'Was ist Zinseszins?', o:['Eine Gebühr der Bank','Zinsen auf bereits erhaltene Zinsen','Ein anderes Wort für Sparbuch','Eine Steuer'], a:1, e:'Man bekommt im nächsten Jahr auch Zinsen auf die Zinsen des Vorjahres – das Geld wächst immer schneller.'},
+  {l:'F6', q:'Warum lohnt sich frühes und beständiges Lernen besonders?', o:['Weil Schule Pflicht ist','Weil sich der Vorsprung über die Jahre wie Zinseszins vergrößert','Weil man dann weniger lernen muss','Weil es keinen Unterschied macht, wann man beginnt'], a:1, e:'Wie beim Geld wächst der Vorsprung durch Wissen über lange Zeit immer schneller.'}
+];
+
+/* =========================================================
+   SPEICHER (localStorage, abgesichert)
+   ========================================================= */
+const store = {
+  get(k,d){try{const v=localStorage.getItem('kerf_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('kerf_'+k,JSON.stringify(v))}catch(e){}}
+};
+let seen = store.get('seen',{});
+
+/* =========================================================
+   HELL / DUNKEL
+   ========================================================= */
+const mq = matchMedia('(prefers-color-scheme: light)');
+function applyTheme(){
+  const t = store.get('theme','dark');
+  const real = t==='auto' ? (mq.matches?'light':'dark') : t;
+  document.documentElement.dataset.theme = real;
+  document.querySelectorAll('#theme button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(player) player.draw();
+}
+document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{store.set('theme',b.dataset.t);applyTheme()});
+mq.addEventListener('change',applyTheme);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* =========================================================
+   ZEICHNEN
+   ========================================================= */
+function pill(ctx,x,y,txt,bg,fg,size=12){
+  ctx.font=`600 ${size}px ui-monospace,Menlo,Consolas,monospace`;
+  const w=ctx.measureText(txt).width+16,h=size+10;
+  ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,h/2);ctx.fill();
+  ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x,y+1);
+}
+// Symbole, Mittelpunkt (0,0), Größe ca. 100×70, s = Fortschritt 0..1
+const ICONS = {
+  haus(ctx,c){ctx.beginPath();ctx.moveTo(-40,0);ctx.lineTo(0,-32);ctx.lineTo(40,0);ctx.moveTo(-30,-8);ctx.lineTo(-30,30);ctx.lineTo(30,30);ctx.lineTo(30,-8);ctx.stroke();
+    ctx.strokeRect(-8,8,16,22);ctx.beginPath();ctx.moveTo(55,30);ctx.lineTo(55,-25);ctx.stroke();
+    for(let i=0;i<3;i++)for(let j=0;j<2;j++){ctx.fillStyle=(i+j)%2?c:'transparent';ctx.fillRect(55+i*8,-25+j*8,8,8)} ctx.strokeRect(55,-25,24,16)},
+  kart(ctx){ctx.beginPath();ctx.moveTo(-45,12);ctx.lineTo(45,12);ctx.lineTo(38,0);ctx.lineTo(-30,0);ctx.closePath();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(-14,-22);ctx.lineTo(4,-22);ctx.stroke();
+    ctx.beginPath();ctx.arc(10,-12,4,0,7);ctx.stroke(); // Lenkrad
+    ctx.beginPath();ctx.arc(-22,-30,9,0,7);ctx.stroke(); // Kopf mit Helm
+    [[-32,20],[32,20]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.stroke()})},
+  reifen(ctx){for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(-20,22-i*18,26,9,0,0,7);ctx.stroke()}
+    ctx.beginPath();ctx.arc(34,8,22,0,7);ctx.stroke();ctx.beginPath();ctx.arc(34,8,9,0,7);ctx.stroke();
+    ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(34,8,16,0,7);ctx.stroke();ctx.setLineDash([])},
+  pokal(ctx){ctx.beginPath();ctx.moveTo(-22,-30);ctx.lineTo(22,-30);ctx.quadraticCurveTo(22,8,0,10);ctx.quadraticCurveTo(-22,8,-22,-30);ctx.stroke();
+    ctx.beginPath();ctx.arc(-26,-18,9,Math.PI*.5,Math.PI*1.5);ctx.stroke();ctx.beginPath();ctx.arc(26,-18,9,-Math.PI*.5,Math.PI*.5);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,10);ctx.lineTo(0,22);ctx.moveTo(-16,30);ctx.lineTo(16,30);ctx.lineTo(12,22);ctx.lineTo(-12,22);ctx.closePath();ctx.stroke();
+    ctx.font='bold 16px ui-monospace,monospace';ctx.textAlign='center';ctx.fillText('1',0,-12)},
+  flagge(ctx,c){ctx.beginPath();ctx.moveTo(-30,40);ctx.lineTo(-30,-36);ctx.stroke();ctx.strokeRect(-30,-36,60,36);
+    for(let i=0;i<5;i++)for(let j=0;j<3;j++)if((i+j)%2===0)ctx.fillRect(-30+i*12,-36+j*12,12,12)},
+  stoppuhr(ctx){ctx.beginPath();ctx.arc(0,6,30,0,7);ctx.stroke();ctx.strokeRect(-6,-34,12,8);
+    ctx.beginPath();ctx.moveTo(0,6);ctx.lineTo(0,-14);ctx.moveTo(0,6);ctx.lineTo(14,14);ctx.stroke();
+    for(let i=0;i<12;i++){const a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(Math.cos(a)*25,6+Math.sin(a)*25);ctx.lineTo(Math.cos(a)*29,6+Math.sin(a)*29);ctx.stroke()}},
+  werkzeug(ctx){ctx.save();ctx.rotate(-.7);ctx.strokeRect(-6,-8,12,46);ctx.beginPath();ctx.arc(0,-20,15,Math.PI*1.25,Math.PI*1.75+Math.PI);ctx.stroke();ctx.restore()},
+  helm(ctx){ctx.beginPath();ctx.moveTo(-34,22);ctx.lineTo(-34,0);ctx.bezierCurveTo(-34,-40,34,-40,36,4);ctx.lineTo(36,22);ctx.closePath();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-6,-4);ctx.lineTo(36,-4);ctx.lineTo(36,10);ctx.lineTo(-6,10);ctx.closePath();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-34,14);ctx.lineTo(-10,14);ctx.stroke()},
+  team(ctx){[[-34,6,.8],[34,6,.8],[0,0,1]].forEach(([x,y,k])=>{ctx.beginPath();ctx.arc(x,y-20*k,11*k,0,7);ctx.stroke();
+    ctx.beginPath();ctx.arc(x,y+22*k,22*k,Math.PI,0);ctx.stroke()})},
+  blitz(ctx){ctx.beginPath();ctx.moveTo(8,-38);ctx.lineTo(-18,4);ctx.lineTo(2,4);ctx.lineTo(-8,38);ctx.lineTo(20,-8);ctx.lineTo(0,-8);ctx.closePath();ctx.stroke()},
+  kreuz(ctx){ctx.beginPath();ctx.moveTo(-10,-32);ctx.lineTo(10,-32);ctx.lineTo(10,-10);ctx.lineTo(32,-10);ctx.lineTo(32,10);ctx.lineTo(10,10);ctx.lineTo(10,32);ctx.lineTo(-10,32);ctx.lineTo(-10,10);ctx.lineTo(-32,10);ctx.lineTo(-32,-10);ctx.lineTo(-10,-10);ctx.closePath();ctx.stroke()},
+  stern(ctx){ctx.beginPath();for(let i=0;i<10;i++){const r=i%2?15:36,a=-Math.PI/2+i*Math.PI/5;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r+4)}ctx.closePath();ctx.stroke()},
+  herz(ctx){ctx.beginPath();ctx.moveTo(0,32);ctx.bezierCurveTo(-46,0,-28,-40,0,-16);ctx.bezierCurveTo(28,-40,46,0,0,32);ctx.stroke()},
+  hantel(ctx){ctx.beginPath();ctx.moveTo(-30,0);ctx.lineTo(30,0);ctx.stroke();[-1,1].forEach(k=>{ctx.strokeRect(k*30-(k>0?0:10),-22,10,44);ctx.strokeRect(k*42-(k>0?0:8),-14,8,28)})},
+  daten(ctx){ctx.beginPath();ctx.moveTo(-40,32);ctx.lineTo(44,32);ctx.moveTo(-40,32);ctx.lineTo(-40,-36);ctx.stroke();
+    [10,26,18,40,52].forEach((h,i)=>ctx.strokeRect(-32+i*15,32-h,10,h));
+    ctx.beginPath();ctx.moveTo(-27,12);ctx.lineTo(-12,-4);ctx.lineTo(3,6);ctx.lineTo(18,-16);ctx.lineTo(33,-28);ctx.stroke()},
+  waage(ctx){ctx.beginPath();ctx.moveTo(0,-34);ctx.lineTo(0,30);ctx.moveTo(-18,30);ctx.lineTo(18,30);ctx.moveTo(-36,-24);ctx.lineTo(36,-24);ctx.stroke();
+    [-1,1].forEach(k=>{ctx.beginPath();ctx.moveTo(k*36,-24);ctx.lineTo(k*36-12,4);ctx.moveTo(k*36,-24);ctx.lineTo(k*36+12,4);ctx.stroke();
+      ctx.beginPath();ctx.arc(k*36,4,12,0,Math.PI);ctx.closePath();ctx.stroke()})},
+  fahrrad(ctx){[[-28,14],[28,14]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,16,0,7);ctx.stroke()});
+    ctx.beginPath();ctx.moveTo(-28,14);ctx.lineTo(-8,-14);ctx.lineTo(20,-14);ctx.lineTo(28,14);ctx.moveTo(-28,14);ctx.lineTo(2,14);ctx.lineTo(20,-14);
+    ctx.moveTo(-8,-14);ctx.lineTo(2,14);ctx.moveTo(-14,-22);ctx.lineTo(-2,-22);ctx.moveTo(20,-14);ctx.lineTo(16,-26);ctx.lineTo(26,-28);ctx.stroke()},
+  medaille(ctx){ctx.beginPath();ctx.moveTo(-18,-38);ctx.lineTo(-6,-4);ctx.moveTo(18,-38);ctx.lineTo(6,-4);ctx.moveTo(-18,-38);ctx.lineTo(-6,-38);ctx.lineTo(0,-20);ctx.lineTo(6,-38);ctx.lineTo(18,-38);ctx.stroke();
+    ctx.beginPath();ctx.arc(0,14,20,0,7);ctx.stroke();ctx.beginPath();ctx.arc(0,14,13,0,7);ctx.stroke();
+    ctx.font='bold 14px ui-monospace,monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('1',0,15)},
+  handschuh(ctx){ctx.beginPath();ctx.roundRect(-22,-34,46,48,20);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(-24,0,9,14,-.3,0,7);ctx.stroke();ctx.strokeRect(-16,14,34,20);
+    ctx.beginPath();ctx.moveTo(-16,24);ctx.lineTo(18,24);ctx.moveTo(-6,-18);ctx.quadraticCurveTo(8,-24,16,-12);ctx.stroke()},
+  schlaeger(ctx){ctx.save();ctx.translate(-8,-8);ctx.rotate(-.6);ctx.beginPath();ctx.ellipse(0,-6,18,26,0,0,7);ctx.stroke();
+    ctx.save();ctx.clip();ctx.lineWidth=1;for(let k=-18;k<=18;k+=6){ctx.beginPath();ctx.moveTo(k,-34);ctx.lineTo(k,22);ctx.moveTo(-20,k-6);ctx.lineTo(20,k-6);ctx.stroke()}ctx.restore();
+    ctx.beginPath();ctx.moveTo(0,20);ctx.lineTo(0,52);ctx.stroke();ctx.restore();
+    ctx.beginPath();ctx.arc(32,-24,8,0,7);ctx.stroke()},
+  korb(ctx){ctx.strokeRect(-34,-38,68,38);ctx.strokeRect(-12,-24,24,16);
+    ctx.beginPath();ctx.ellipse(0,0,18,5,0,0,7);ctx.stroke();
+    ctx.beginPath();for(let k=-3;k<=3;k++){ctx.moveTo(k*6,2);ctx.lineTo(k*4,28)}ctx.moveTo(-14,14);ctx.lineTo(14,14);ctx.moveTo(-12,26);ctx.lineTo(12,26);ctx.stroke()},
+  ball(ctx){ctx.beginPath();ctx.arc(0,2,32,0,7);ctx.stroke();ctx.beginPath();
+    const P=[];for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5;P.push([Math.cos(a)*12,2+Math.sin(a)*12])}
+    P.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();
+    P.forEach(([x,y])=>{ctx.moveTo(x,y);ctx.lineTo(x*2.6,(y-2)*2.6+2)});ctx.stroke()},
+  papier(ctx){ctx.beginPath();ctx.moveTo(-30,-30);ctx.lineTo(24,-36);ctx.lineTo(30,30);ctx.lineTo(-24,36);ctx.closePath();ctx.stroke();
+    ctx.lineWidth/=1.6;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-18,-18+k*12);ctx.lineTo(16,-22+k*12);ctx.stroke()}
+    ctx.beginPath();ctx.moveTo(-14,22);ctx.bezierCurveTo(-6,6,0,30,6,16);ctx.bezierCurveTo(10,8,14,24,20,16);ctx.stroke()},
+  atom(ctx){[0,1,2].forEach(k=>{ctx.beginPath();ctx.ellipse(0,0,40,14,k*Math.PI/3,0,7);ctx.stroke()});ctx.beginPath();ctx.arc(0,0,6,0,7);ctx.fill()},
+  formel(ctx){ctx.font='bold 34px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('E = mc²',0,2);
+    ctx.beginPath();ctx.moveTo(-62,26);ctx.lineTo(62,26);ctx.stroke()},
+  birne(ctx){ctx.beginPath();ctx.arc(0,-10,24,Math.PI*.8,Math.PI*.2);ctx.lineTo(10,18);ctx.lineTo(-10,18);ctx.closePath();ctx.stroke();
+    ctx.strokeRect(-10,18,20,14);ctx.beginPath();ctx.moveTo(-10,25);ctx.lineTo(10,25);ctx.moveTo(-6,18);ctx.lineTo(-6,-6);ctx.lineTo(-2,-14);ctx.lineTo(2,-6);ctx.lineTo(6,-14);ctx.lineTo(6,18);ctx.stroke();
+    [[-42,-10],[42,-10],[0,-50],[-30,-40],[30,-40]].forEach(([x,y])=>{ctx.beginPath();ctx.moveTo(x*.8,y*.8-2);ctx.lineTo(x,y-2);ctx.stroke()})},
+  motorwagen(ctx){ctx.beginPath();ctx.arc(-24,10,20,0,7);ctx.stroke();ctx.beginPath();ctx.arc(-24,10,3,0,7);ctx.fill();
+    for(let k=0;k<8;k++){const a=k*Math.PI/4;ctx.beginPath();ctx.moveTo(-24,10);ctx.lineTo(-24+Math.cos(a)*20,10+Math.sin(a)*20);ctx.stroke()}
+    ctx.beginPath();ctx.arc(34,18,12,0,7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-24,10);ctx.lineTo(34,18);ctx.moveTo(-34,-14);ctx.lineTo(10,-14);ctx.lineTo(10,0);ctx.moveTo(10,-14);ctx.lineTo(22,-30);ctx.lineTo(30,-30);ctx.moveTo(22,-30);ctx.lineTo(34,18);ctx.stroke();
+    ctx.strokeRect(-32,-26,20,12)},
+  tropfen(ctx){ctx.beginPath();ctx.moveTo(0,-38);ctx.bezierCurveTo(14,-14,28,0,28,12);ctx.arc(0,12,28,0,Math.PI);ctx.bezierCurveTo(-28,0,-14,-14,0,-38);ctx.stroke();
+    ctx.beginPath();ctx.arc(-8,14,10,Math.PI*.6,Math.PI*1.1);ctx.stroke()},
+  muenze(ctx){[[-12,10],[12,-2],[0,-16]].forEach(([x,y])=>{ctx.beginPath();ctx.ellipse(x,y+10,26,9,0,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(x-26,y+10);ctx.lineTo(x-26,y+18);ctx.ellipse(x,y+18,26,9,0,Math.PI,0,true);ctx.lineTo(x+26,y+10);ctx.stroke()})},
+  buch(ctx){ctx.beginPath();ctx.moveTo(0,-26);ctx.quadraticCurveTo(-22,-36,-44,-28);ctx.lineTo(-44,26);ctx.quadraticCurveTo(-22,18,0,28);ctx.quadraticCurveTo(22,18,44,26);ctx.lineTo(44,-28);ctx.quadraticCurveTo(22,-36,0,-26);ctx.lineTo(0,28);ctx.stroke();
+    ctx.lineWidth/=1.6;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-36,-14+k*12);ctx.lineTo(-8,-12+k*12);ctx.moveTo(8,-12+k*12);ctx.lineTo(36,-14+k*12);ctx.stroke()}},
+  teddy(ctx){ctx.beginPath();ctx.arc(0,-16,16,0,7);ctx.stroke();[-1,1].forEach(k=>{ctx.beginPath();ctx.arc(k*14,-30,7,0,7);ctx.stroke();
+      ctx.beginPath();ctx.arc(k*22,10,7,0,7);ctx.stroke();ctx.beginPath();ctx.arc(k*12,32,8,0,7);ctx.stroke();ctx.beginPath();ctx.arc(k*6,-20,1.8,0,7);ctx.fill()});
+    ctx.beginPath();ctx.ellipse(0,12,17,20,0,0,7);ctx.stroke();ctx.beginPath();ctx.arc(0,-11,4,0,7);ctx.stroke()},
+  dna(ctx){ctx.beginPath();for(let y=-36;y<=36;y+=2)ctx.lineTo(Math.sin(y/9)*20,y);ctx.stroke();
+    ctx.beginPath();for(let y=-36;y<=36;y+=2)ctx.lineTo(-Math.sin(y/9)*20,y);ctx.stroke();
+    ctx.lineWidth/=1.6;for(let y=-32;y<=32;y+=8){ctx.beginPath();ctx.moveTo(Math.sin(y/9)*20,y);ctx.lineTo(-Math.sin(y/9)*20,y);ctx.stroke()}},
+  fliessband(ctx){ctx.beginPath();ctx.roundRect(-56,14,112,16,8);ctx.stroke();[-44,-22,0,22,44].forEach(x=>{ctx.beginPath();ctx.arc(x,22,4,0,7);ctx.stroke()});
+    [-34,8].forEach(x=>{ctx.strokeRect(x,-6,26,20);ctx.beginPath();ctx.moveTo(x+4,-6);ctx.lineTo(x+8,-16);ctx.lineTo(x+20,-16);ctx.lineTo(x+24,-6);ctx.stroke()});
+    ctx.beginPath();ctx.moveTo(44,-30);ctx.lineTo(58,-30);ctx.moveTo(52,-24);ctx.lineTo(60,-30);ctx.lineTo(52,-36);ctx.stroke()},
+  nadel(ctx){ctx.beginPath();ctx.moveTo(-30,34);ctx.lineTo(30,-30);ctx.stroke();ctx.beginPath();ctx.ellipse(26,-26,6,3,-.78,0,7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(26,-26);ctx.bezierCurveTo(50,-10,0,10,20,30);ctx.bezierCurveTo(30,40,-10,40,-20,20);ctx.stroke()},
+  hut(ctx){ctx.beginPath();ctx.ellipse(0,16,52,12,0,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(-26,14);ctx.bezierCurveTo(-28,-30,28,-30,26,14);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-26,2);ctx.quadraticCurveTo(0,8,26,2);ctx.stroke()},
+  flakon(ctx){ctx.strokeRect(-26,-6,52,42);ctx.strokeRect(-8,-18,16,12);ctx.strokeRect(-12,-30,24,12);
+    ctx.font='bold 12px ui-monospace,monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('N°5',0,15)},
+  kleid(ctx){ctx.beginPath();ctx.moveTo(-10,-38);ctx.lineTo(-14,-22);ctx.lineTo(-10,-4);ctx.lineTo(-30,36);ctx.lineTo(30,36);ctx.lineTo(10,-4);ctx.lineTo(14,-22);ctx.lineTo(10,-38);ctx.moveTo(-14,-22);ctx.quadraticCurveTo(0,-14,14,-22);ctx.moveTo(-10,-4);ctx.lineTo(10,-4);ctx.stroke()},
+  computer(ctx){ctx.beginPath();ctx.roundRect(-30,-38,60,62,6);ctx.stroke();ctx.strokeRect(-22,-30,44,34);ctx.strokeRect(-6,12,20,4);
+    ctx.beginPath();ctx.moveTo(-22,24);ctx.lineTo(-26,34);ctx.lineTo(26,34);ctx.lineTo(22,24);ctx.stroke()},
+  handy(ctx){ctx.beginPath();ctx.roundRect(-20,-38,40,76,8);ctx.stroke();ctx.strokeRect(-14,-28,28,52);ctx.beginPath();ctx.arc(0,31,3,0,7);ctx.stroke();
+    ctx.lineWidth/=1.6;for(let r=0;r<3;r++)for(let c=0;c<2;c++)ctx.strokeRect(-10+c*12,-22+r*14,8,8)},
+  mikrofon(ctx){ctx.beginPath();ctx.roundRect(-12,-38,24,40,12);ctx.stroke();ctx.beginPath();ctx.arc(0,-6,22,0,Math.PI);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,16);ctx.lineTo(0,32);ctx.moveTo(-14,32);ctx.lineTo(14,32);ctx.stroke()},
+  auto(ctx){ // flacher Formelwagen: Nase vorn rechts, Heckflügel links, offenes Cockpit
+    ctx.beginPath();ctx.moveTo(-46,6);ctx.lineTo(-46,-6);ctx.lineTo(-14,-8);ctx.lineTo(-6,-16);ctx.lineTo(10,-16);ctx.lineTo(16,-6);ctx.lineTo(58,2);ctx.lineTo(58,8);ctx.closePath();ctx.stroke();
+    ctx.beginPath();ctx.arc(2,-20,7,Math.PI,0);ctx.stroke(); // Helm
+    ctx.beginPath();ctx.moveTo(-58,-24);ctx.lineTo(-40,-24);ctx.moveTo(-50,-24);ctx.lineTo(-46,-6);ctx.stroke(); // Heckflügel
+    ctx.beginPath();ctx.moveTo(52,14);ctx.lineTo(66,14);ctx.stroke(); // Frontflügel
+    [[-34,10,13],[38,12,10]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke()})}
+};
+function drawIcon(ctx,name,x,y,scale,color,alpha=1){
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.globalAlpha=alpha;
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3/scale*1.2;ctx.lineJoin='round';ctx.lineCap='round';
+  ICONS[name](ctx,color);ctx.restore();
+}
+const DRAW = {
+  // step = aktueller Schritt (0-basiert), t = Fortschritt im Schritt 0..1
+  zeitstrahl(ctx,W,H,L,step,t,acc){
+    const muted=css('--muted'),text=css('--text'),line=css('--line'),card=css('--card');
+    const ev=L.events,n=ev.length,x0=40,x1=W-40,y=H-62;
+    const ease=x=>1-Math.pow(1-Math.min(1,x),3);
+    // Strahl wächst bis zum aktuellen Punkt
+    const px=i=>x0+(x1-x0)*(n===1?.5:i/(n-1));
+    ctx.lineWidth=3;ctx.strokeStyle=line;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+    const end = step===0? x0 : px(step-1)+(px(step)-px(step-1))*ease(t*1.6);
+    ctx.strokeStyle=acc;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(Math.max(x0,step===0?x0+(px(0)-x0)*ease(t):end),y);ctx.stroke();
+    for(let i=0;i<=step&&i<n;i++){
+      const cur=i===step, a=cur?ease((t-.2)*2.5):1, r=cur?7+3*Math.sin(Math.min(1,t)*Math.PI):6;
+      if(a<=0)continue;
+      ctx.globalAlpha=a;
+      ctx.fillStyle=cur?acc:muted;ctx.beginPath();ctx.arc(px(i),y,r,0,7);ctx.fill();
+      ctx.fillStyle=card;ctx.beginPath();ctx.arc(px(i),y,2.5,0,7);ctx.fill();
+      pill(ctx,px(i),y-24,ev[i].year,cur?acc:line,cur?'#0b0f14':text,11);
+      ctx.fillStyle=cur?text:muted;ctx.font=`${cur?600:400} 12px system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='top';
+      ctx.fillText(ev[i].label,px(i),y+14);
+      ctx.globalAlpha=1;
+    }
+    // großes Symbol oben in der Mitte
+    const e=ev[Math.min(step,n-1)],a=ease(t*2.2);
+    drawIcon(ctx,e.icon,W/2,72,.85+.15*a,acc,a);
+    ctx.globalAlpha=a;pill(ctx,W/2,128,L.steps[step].k,color2(acc),text,12);ctx.globalAlpha=1;
+  }
+};
+function color2(c){const h=c.replace('#','');if(h.length!==6)return c;return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},.22)`}
+
+/* =========================================================
+   LEKTIONS-PLAYER
+   ========================================================= */
+let player=null;
+const STEP_SEC=6;
+function makePlayer(L,canvas,onStep){
+  const ctx=canvas.getContext('2d');
+  const W=360,H=240,dpr=Math.max(1,devicePixelRatio||1);
+  canvas.width=W*dpr;canvas.height=H*dpr;ctx.scale(dpr,dpr);
+  const n=L.steps.length,total=n*STEP_SEC;
+  const p={T:0,playing:false,speed:1,last:0,step:-1,
+    draw(){
+      const s=Math.min(n-1,Math.floor(p.T/STEP_SEC)),t=(p.T-s*STEP_SEC)/STEP_SEC;
+      ctx.clearRect(0,0,W,H);
+      const acc=css(AREA_OF(L).acc);
+      DRAW[L.type](ctx,W,H,L,s,Math.min(1,t*1.4),acc);
+      if(s!==p.step){p.step=s;onStep(s)}
+      onStep.tick&&onStep.tick(p.T/total);
+    },
+    loop(ts){
+      if(!p.playing)return;
+      const dt=p.last?(ts-p.last)/1000:0;p.last=ts;
+      p.T=Math.min(total,p.T+dt*p.speed);
+      p.draw();
+      if(p.T>=total){p.playing=false;onStep.state&&onStep.state(false);return}
+      requestAnimationFrame(p.loop);
+    },
+    play(){if(p.T>=total)p.T=0;p.playing=true;p.last=0;onStep.state&&onStep.state(true);requestAnimationFrame(p.loop)},
+    pause(){p.playing=false;onStep.state&&onStep.state(false)},
+    seek(T){p.T=Math.max(0,Math.min(total-.001,T));p.draw()},
+    stop(){p.playing=false},
+    total,n
+  };
+  return p;
+}
+const AREA_OF = L => AREAS.find(a=>a.id===L.area);
+
+/* =========================================================
+   SEITEN
+   ========================================================= */
+const $main=document.getElementById('main'),$back=document.getElementById('back');
+let backTo=null;
+$back.onclick=()=>backTo&&backTo();
+function setAcc(a){document.body.style.setProperty('--acc',`var(${a?a.acc:'--blue'})`)}
+function lessonsOf(aid){return PLAN[aid].map((t,i)=>({id:aid+(i+1),title:t,ready:!!LESSONS[aid+(i+1)]}))}
+function areaCount(aid){const ls=lessonsOf(aid);return [ls.filter(l=>seen[l.id]).length,ls.length]}
+function stopPlayer(){if(player){player.stop();player=null}}
+
+function home(){
+  stopPlayer();setAcc(null);$back.hidden=true;backTo=null;
+  const best=store.get('best',null);
+  $main.innerHTML=`<h1>Schumacher & erfolgreiche Menschen</h1>
+  <p class="sub">Wie wurden sie so gut? Kurze Lektionen mit Zeitstrahl, Merksatz und Quiz.</p>
+  <div class="bento">${AREAS.map((a,i)=>{const [s,t]=areaCount(a.id);return `
+    <button class="tile ${i===0?'big':''}" style="--acc:var(${a.acc})" data-a="${a.id}">
+      <span class="ico">${a.ico}</span><span class="t">${a.title}</span><span class="d">${a.desc}</span>
+      <span class="bar"><i style="width:${s/t*100}%"></i></span><span class="cnt mono">${s}/${t}</span>
+    </button>`}).join('')}
+    <button class="tile" style="--acc:var(--gold)" id="qt"><span class="ico">🏆</span><span class="t">Quiz</span>
+      <span class="d">10 Fragen, gemischt</span><span class="cnt mono">Bestwert: ${best===null?'–':best+' Punkte'}</span></button>
+  </div>`;
+  $main.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>area(b.dataset.a));
+  document.getElementById('qt').onclick=quiz;
+  side();scrollTo(0,0);
+}
+
+function area(aid){
+  stopPlayer();const a=AREAS.find(x=>x.id===aid);setAcc(a);$back.hidden=false;backTo=home;
+  $main.innerHTML=`<h1>${a.ico} ${a.title}</h1><p class="sub">${a.desc}</p>
+  <div class="list">${lessonsOf(aid).map((l,i)=>`
+    <button class="lcard" data-l="${l.id}" ${l.ready?'':'disabled'}>
+      <div><div class="n mono">LEKTION ${i+1}</div><div class="lt">${l.title}</div></div>
+      ${l.ready?(seen[l.id]?'<span class="ok">✓</span>':''):'<span class="soon mono">BALD</span>'}
+    </button>`).join('')}</div>`;
+  $main.querySelectorAll('[data-l]:not([disabled])').forEach(b=>b.onclick=()=>lesson(b.dataset.l));
+  scrollTo(0,0);
+}
+
+function lesson(id){
+  stopPlayer();
+  const L=LESSONS[id],a=AREA_OF(L);setAcc(a);$back.hidden=false;backTo=()=>area(L.area);
+  seen[id]=true;store.set('seen',seen);
+  const ready=Object.keys(LESSONS);const idx=ready.indexOf(id);
+  $main.innerHTML=`<div class="n mono" style="color:var(--acc);font-size:12px;letter-spacing:.12em">${a.title.toUpperCase()} · LEKTION ${L.nr}</div>
+  <h1>${L.title}</h1>
+  <div class="player">
+    ${L.bild?`<figure class="photo"><img src="${L.bild.src}" alt="${L.title}"><figcaption>${L.bild.credit}</figcaption></figure>`:''}
+    <canvas id="cv" aria-label="Animation zur Lektion"></canvas>
+    <div class="ctrl">
+      <input type="range" id="sl" min="0" max="1000" value="0" aria-label="Spulen">
+      <button id="pp" aria-label="Abspielen">▶</button><button id="rs" aria-label="Neustart">↺</button>
+      <div class="steps">${L.steps.map((_,i)=>`<button data-s="${i}" class="mono">${i+1}</button>`).join('')}</div>
+      <div class="spd mono">${[.5,1,2].map(v=>`<button data-v="${v}" class="${v===1?'on':''}">${v===.5?'½':v}×</button>`).join('')}</div>
+    </div>
+    <div class="stepbox"><div class="k mono" id="sk"></div><p id="st"></p></div>
+  </div>
+  <div class="boxes">
+    <div class="box" style="--c:var(--blue)"><b>Was ist das?</b>${L.boxes.was}</div>
+    <div class="box" style="--c:var(--green)"><b>So ging’s</b>${L.boxes.wie}</div>
+    <div class="box" style="--c:var(--gold)"><b>Was bedeutet es?</b>${L.boxes.bed}</div>
+    <div class="box" style="--c:var(--red)"><b>Tipp</b>${L.boxes.tipp}</div>
+  </div>
+  <div class="merk">💡 ${L.merksatz}</div>
+  <div class="nav"><button id="pv" ${idx>0?'':'disabled'}>← Vorherige</button><button id="nx" ${idx<ready.length-1?'':'disabled'}>Nächste →</button></div>`;
+  const sk=document.getElementById('sk'),st=document.getElementById('st'),sl=document.getElementById('sl'),pp=document.getElementById('pp');
+  const onStep=s=>{sk.textContent=`SCHRITT ${s+1} / ${L.steps.length} · ${L.steps[s].k.toUpperCase()}`;st.textContent=L.steps[s].text;
+    $main.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===s))};
+  onStep.tick=f=>{sl.value=Math.round(f*1000)};
+  onStep.state=on=>{pp.textContent=on?'❚❚':'▶';pp.setAttribute('aria-label',on?'Pause':'Abspielen')};
+  player=makePlayer(L,document.getElementById('cv'),onStep);
+  player.seek(0);player.play(); // startet automatisch ab Schritt 1
+  pp.onclick=()=>player.playing?player.pause():player.play();
+  document.getElementById('rs').onclick=()=>{player.seek(0);player.play()};
+  sl.oninput=()=>player.seek(sl.value/1000*player.total);
+  $main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{player.seek(+b.dataset.s*STEP_SEC);if(!player.playing)player.play()});
+  $main.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{player.speed=+b.dataset.v;$main.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b))});
+  if(idx>0)document.getElementById('pv').onclick=()=>lesson(ready[idx-1]);
+  if(idx<ready.length-1)document.getElementById('nx').onclick=()=>lesson(ready[idx+1]);
+  side();scrollTo(0,0);
+}
+
+/* ---------- Quiz ---------- */
+function quiz(){
+  stopPlayer();setAcc({acc:'--gold'});$back.hidden=false;backTo=home;
+  const qs=[...QUIZ].sort(()=>Math.random()-.5).slice(0,10);
+  let i=0,pts=0;const wrong=new Set();
+  const show=()=>{
+    if(i>=qs.length)return done();
+    const q=qs[i];
+    const order=q.o.map((t,k)=>({t,k})).sort(()=>Math.random()-.5);
+    $main.innerHTML=`<h1>Quiz</h1><p class="sub mono">FRAGE ${i+1} / ${qs.length} · ${pts} PUNKTE</p>
+      <div class="q">${q.pic?'<canvas id="qc" style="border-radius:12px;margin-bottom:10px"></canvas>':''}<b>${q.q}</b>
+      <div class="opts">${order.map(o=>`<button data-k="${o.k}">${o.t}</button>`).join('')}</div><div id="fb"></div></div>`;
+    if(q.pic){const c=document.getElementById('qc'),x=c.getContext('2d'),d=Math.max(1,devicePixelRatio||1);c.width=360*d;c.height=150*d;x.scale(d,d);drawIcon(x,q.pic,180,75,1.3,css('--gold'))}
+    $main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+      const ok=+b.dataset.k===q.a;if(ok)pts++;else wrong.add(q.l);
+      $main.querySelectorAll('[data-k]').forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('r');else if(x===b)x.classList.add('f')});
+      document.getElementById('fb').innerHTML=`<div class="fb"><b>${ok?'✓ Richtig':'✗ Leider falsch'}</b><br>${q.e}
+        <br><button class="link" id="gl">Zur Lektion: ${LESSONS[q.l].title}</button></div>
+        <div style="margin-top:12px"><button class="primary" id="nq">${i<qs.length-1?'Nächste Frage →':'Ergebnis'}</button></div>`;
+      document.getElementById('gl').onclick=()=>lesson(q.l);
+      document.getElementById('nq').onclick=()=>{i++;show()};
+    });
+  };
+  const done=()=>{
+    const best=Math.max(pts,store.get('best',0));store.set('best',best);
+    $main.innerHTML=`<h1>Ergebnis</h1><div class="q"><div class="mono" style="font-size:40px;font-weight:700;color:var(--acc)">${pts} / ${qs.length}</div>
+      <p>Bestwert: ${best} Punkte</p>
+      ${wrong.size?`<p><b>Zum Wiederholen:</b></p><div class="list">${[...wrong].map(l=>`<button class="lcard" data-l="${l}"><div class="lt">${LESSONS[l].title}</div></button>`).join('')}</div>`:'<p>Alles richtig – stark!</p>'}
+      <div class="nav"><button id="again">Noch einmal</button><button id="hm">Startseite</button></div></div>`;
+    $main.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l));
+    document.getElementById('again').onclick=quiz;document.getElementById('hm').onclick=home;
+  };
+  show();scrollTo(0,0);
+}
+
+/* ---------- Seitenleiste (PC) mit Suche ---------- */
+function side(){
+  const $s=document.getElementById('side');
+  if(!$s.dataset.init){
+    $s.dataset.init=1;
+    $s.innerHTML=`<input class="search" id="q" placeholder="Suchen …" aria-label="Lektionen suchen"><div id="sl2"></div>`;
+    document.getElementById('q').oninput=renderSide;
+  }
+  renderSide();
+}
+function renderSide(){
+  const f=(document.getElementById('q').value||'').toLowerCase();
+  document.getElementById('sl2').innerHTML=AREAS.map(a=>{
+    const ls=lessonsOf(a.id).filter(l=>!f||l.title.toLowerCase().includes(f)||a.title.toLowerCase().includes(f));
+    if(!ls.length)return '';
+    return `<div class="ar mono">${a.title.toUpperCase()}</div>`+ls.map(l=>`<button data-sl="${l.id}" ${l.ready?'':'disabled'}>${seen[l.id]?'✓ ':''}${l.title}</button>`).join('');
+  }).join('');
+  document.querySelectorAll('[data-sl]:not([disabled])').forEach(b=>b.onclick=()=>lesson(b.dataset.sl));
+}
+
+applyTheme();home();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
