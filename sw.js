@@ -1,7 +1,7 @@
 // Kompass Erfolg – Service Worker
 // Lädt die App-Hülle fürs Offline-Arbeiten vor. Tondateien werden NICHT
 // vorab geladen, sondern erst beim ersten Abspielen zwischengespeichert.
-const CACHE = 'kompass-erfolg-v1';
+const CACHE = 'kompass-erfolg-v2';
 const CORE = ['./', './index.html', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png'];
 
